@@ -1,37 +1,41 @@
 # AP Guard design system
 
-This folder holds the colors, fonts and shadows used in the AP Guard prototype, so anyone building the real product can match the design.
+This folder holds the AP Guard color system, copied straight from the Figma page "Color palette – from references":
+https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P/?node-id=37-2
 
 | File | What it is |
 | --- | --- |
-| `palette.html` | A page showing every color with its name, hex code and job. It works on its own: download it and double-click to open. |
-| `palette.png` | A picture of that page, shown below. |
-| `tokens.css` | The same values as CSS variables, ready for developers to drop into a project. |
-
-The palette comes from the Figma page "Color palette – from references":
-https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P/?node-id=37-2
+| `palette.html` | The Figma palette page, exported as vector art so it looks exactly like Figma. It works on its own: download it and double-click to open, even from inside the ZIP. |
+| `palette.png` | A picture of the same Figma page, shown below. |
+| `tokens.css` | The colors, fonts and shadows the prototype uses, as CSS variables for developers. |
 
 ## Preview
 
-![AP Guard color palette](palette.png)
+![AP Guard color palette from Figma](palette.png)
 
-## What each color is for
+## What the page covers
 
-A color always means the same thing, so people can read status at a glance.
+1. **Reference sources.** The three dashboards the colors were sampled from.
+2. **Primitive scales.** Raw color families: Indigo, Plum, Mint, Orange, Coral, Red, Blue, Lavender neutral, Ink and Lilac.
+3. **Semantic roles.** What to use where (surfaces, borders, text, brand, status, data viz), with Light and Dark values and contrast checks.
+4. **AP Guard status mapping.** Which pill colors go with Approved, Pending, High risk, Escalated and other states.
+5. **In use.** The same screen in Light and Dark mode.
+6. **Rules of use.** For example, indigo is the only action color, and a status color always comes with a word.
 
-- **Indigo (brand)** `#5B4BDB` is for actions: primary buttons, links, the active tab and selected filters. It is never used for status.
-- **Lavender surfaces** (`#F5F4FC` page, `#FFFFFF` cards, `#ECEBF5` headers) and **soft lines** (`#E4E4F0`, `#CCCCD8`) form the calm background.
-- **Ink** has three steps: `#181830` for main text, `#5B5B76` for labels, `#6E6E88` for hints.
-- **Green (success)** means Approved or Verified. The solid green `#0B7A60` is only for Approve & Release and Verify.
-- **Amber (warning)** means Pending, On Hold or Medium risk. The solid amber `#B45309` is only for Hold Payment.
-- **Red (danger)** means High risk, Rejected or Reversed. The solid red `#C9303C` is only for Reject & Notify.
-- **Blue (info)** means Escalated to Manager.
-- **Grey (neutral)** is for any other short state.
+## Fonts
 
-Status pills use a light tint, a 1px border, a darker text color and a small dot. Only short states get pills. Reasons and notes stay as plain text. There are no gradients.
+- **Plus Jakarta Sans** for all interface text.
+- **JetBrains Mono** for invoice IDs, amounts, timestamps and hex codes.
 
-## Type and shadows
+## Where Figma and the prototype differ
 
-- **Plus Jakarta Sans** for all interface text. Headings use slightly tighter letter spacing (-0.02em).
-- **JetBrains Mono** with even-width numbers for invoice IDs, amounts and timestamps, so columns line up.
-- Three shadow levels: `--elev1` for cards, `--elev2` for menus, `--elev3` for drawers and dialogs.
+The Figma page was made before the "adjusted palette" was applied to the prototype on 18 Dec 2026. Most values match. These status colors are different:
+
+| Role | Figma page | Prototype and `tokens.css` |
+| --- | --- | --- |
+| Warning pill (Pending, On Hold, Medium) | Orange: background `#FFF4EA`, text `#B4500F` | Amber: background `#FFFBEB`, text `#854D0E`, border `#FCD98A` |
+| Warning solid (Hold Payment) | `#FC8A24` | `#B45309` |
+| Success text | `#0B7A60` | `#075E4A` (solid button stays `#0B7A60`) |
+| Danger text | `#B42330` | `#9B1D29` |
+| Info text (Escalated) | `#3C549C` | `#2F4482` |
+| Neutral pill text | `#5B5B76` | `#45455F` |
