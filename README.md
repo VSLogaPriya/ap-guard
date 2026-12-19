@@ -29,4 +29,4 @@ Fonts load from the internet. Without a connection the page still works, just wi
 
 - Figma: https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P
 - Screen pictures: see the [`screens/`](screens/) folder.
-- Colors and fonts: see the [`design-system/`](design-system/) folder. Double-click `design-system/palette.html` to view the palette.
+- Colors and fonts: see the [`design-system/`](design-system/) folder. Its page on GitHub shows a picture of the full palette, and `palette.html` opens the same page on your computer.

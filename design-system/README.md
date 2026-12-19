@@ -4,11 +4,16 @@ This folder holds the colors, fonts and shadows used in the AP Guard prototype, 
 
 | File | What it is |
 | --- | --- |
-| `palette.html` | A page showing every color with its name, hex code and job. Download the repo and double-click it to open. |
+| `palette.html` | A page showing every color with its name, hex code and job. It works on its own: download it and double-click to open. |
+| `palette.png` | A picture of that page, shown below. |
 | `tokens.css` | The same values as CSS variables, ready for developers to drop into a project. |
 
 The palette comes from the Figma page "Color palette – from references":
 https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P/?node-id=37-2
+
+## Preview
+
+![AP Guard color palette](palette.png)
 
 ## What each color is for
 
