@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AP Guard — Color palette</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-ui);font-size:var(--text-md)}
+main{max-width:1120px;margin:0 auto;padding:48px 32px 64px}
+h1{font-size:28px;letter-spacing:var(--heading-tracking);margin:0 0 6px}
+h2{font-size:18px;letter-spacing:var(--heading-tracking);margin:40px 0 4px}
+p.lead{color:var(--ink-2);margin:0;max-width:720px;line-height:1.5}
+p.note{color:var(--ink-3);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sw{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--elev1);overflow:hidden}
+.chip{height:72px;border-bottom:1px solid var(--line)}
+.meta{padding:10px 12px}
+.name{font-weight:600}
+.hex,.var{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.role{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--elev1)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid;border-radius:var(--radius-pill);font-size:12.5px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.btn{font:600 14px var(--font-ui);padding:8px 14px;border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>AP Guard color palette</h1>
+  <p class="lead">The adjusted indigo palette used in the AP Guard prototype, from the Figma page "Color palette – from references". Indigo is the only action color. Green, amber, red and blue are kept for status, so a color always means the same thing.</p>
+
+  <h2>Components</h2>
+  <p class="note">How the roles look together.</p>
+  <div class="row">
+    <button class="btn" style="background:var(--brand);border-color:var(--brand);color:#fff">Primary action</button>
+    <button class="btn">Secondary</button>
+    <button class="btn" style="background:var(--success-solid);border-color:var(--success-solid);color:#fff">Approve &amp; Release</button>
+    <button class="btn" style="background:var(--warning-solid);border-color:var(--warning-solid);color:#fff">Hold Payment</button>
+    <button class="btn" style="background:var(--danger-solid);border-color:var(--danger-solid);color:#fff">Reject &amp; Notify</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <span class="pill" style="background:var(--success-bg);border-color:var(--success-border);color:var(--success-text);--dot:var(--success-solid)">Approved</span>
+    <span class="pill" style="background:var(--success-bg);border-color:var(--success-border);color:var(--success-text);--dot:var(--success-solid)">Verified</span>
+    <span class="pill" style="background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text);--dot:var(--warning-solid)">Pending</span>
+    <span class="pill" style="background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text);--dot:var(--warning-solid)">On Hold</span>
+    <span class="pill" style="background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text);--dot:var(--warning-solid)">Medium</span>
+    <span class="pill" style="background:var(--danger-bg);border-color:var(--danger-border);color:var(--danger-text);--dot:var(--danger-solid)">High</span>
+    <span class="pill" style="background:var(--danger-bg);border-color:var(--danger-border);color:var(--danger-text);--dot:var(--danger-solid)">Rejected</span>
+    <span class="pill" style="background:var(--info-bg);border-color:var(--info-border);color:var(--info-text);--dot:var(--info-dot)">Escalated</span>
+    <span class="pill" style="background:var(--neutral-bg);border-color:var(--neutral-border);color:var(--neutral-text);--dot:var(--ink-3)">Neutral</span>
+  </div>
+
+  <div id="groups"></div>
+</main>
+<script>
+const groups = [
+  ["Brand and action", "Buttons, links, active tabs and focus.", [
+    ["Brand","--brand","Primary buttons, links, active tab"],
+    ["Brand hover","--brand-hover","Hover and pressed state"],
+    ["Brand subtle","--brand-subtle","Selected chips and soft highlights"],
+    ["Focus ring","--focus","Keyboard focus outline"]]],
+  ["Surfaces and lines", "Backgrounds and borders, from back to front.", [
+    ["Canvas","--canvas","Page background"],
+    ["Surface","--surface","Cards, tables, drawers"],
+    ["Surface 2","--surface-2","Table headers, subtle fills"],
+    ["Row hover","--row-hover","Table row hover"],
+    ["Line","--line","Default borders and dividers"],
+    ["Line strong","--line-strong","Inputs, buttons, menus"]]],
+  ["Text", "Three steps of ink.", [
+    ["Ink","--ink","Headings and main text"],
+    ["Ink 2","--ink-2","Labels and secondary text"],
+    ["Ink 3","--ink-3","Hints and metadata"]]],
+  ["Success", "Approved and Verified.", [
+    ["Success solid","--success-solid","Approve & Release, Verify buttons"],
+    ["Success text","--success-text","Text on success tint"],
+    ["Success border","--success-border","Pill border"],
+    ["Success background","--success-bg","Pill background"]]],
+  ["Warning", "Pending, On Hold and Medium risk.", [
+    ["Warning solid","--warning-solid","Hold Payment button"],
+    ["Warning text","--warning-text","Text on warning tint"],
+    ["Warning border","--warning-border","Pill border"],
+    ["Warning background","--warning-bg","Pill background"]]],
+  ["Danger", "High risk, Rejected and Reversed.", [
+    ["Danger solid","--danger-solid","Reject & Notify button"],
+    ["Danger text","--danger-text","Text on danger tint"],
+    ["Danger border","--danger-border","Pill border"],
+    ["Danger background","--danger-bg","Pill background"]]],
+  ["Info", "Escalated to Manager.", [
+    ["Info dot","--info-dot","Status dot"],
+    ["Info text","--info-text","Text on info tint"],
+    ["Info border","--info-border","Pill border"],
+    ["Info background","--info-bg","Pill background"]]],
+];
+const css = getComputedStyle(document.documentElement);
+const root = document.getElementById("groups");
+for (const [title, note, items] of groups) {
+  const h = document.createElement("h2"); h.textContent = title; root.appendChild(h);
+  const p = document.createElement("p"); p.className = "note"; p.textContent = note; root.appendChild(p);
+  const g = document.createElement("div"); g.className = "grid"; root.appendChild(g);
+  for (const [name, v, role] of items) {
+    const hex = css.getPropertyValue(v).trim();
+    const d = document.createElement("div"); d.className = "sw";
+    d.innerHTML = `<div class="chip" style="background:var(${v})"></div><div class="meta"><div class="name"></div><div class="hex"></div><div class="var"></div><div class="role"></div></div>`;
+    d.querySelector(".name").textContent = name;
+    d.querySelector(".hex").textContent = hex;
+    d.querySelector(".var").textContent = `var(${v})`;
+    d.querySelector(".role").textContent = role;
+    g.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>

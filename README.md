@@ -10,6 +10,7 @@ Invoices that an automated (n8n + AI) pipeline can safely approve go through on 
 | --- | --- |
 | `prototype/` | The working prototype. `index.html` is the page and `support.js` is the small runtime it needs to run. |
 | `screens/` | Pictures of the 23 main screens (latest indigo design), so you can browse the design without opening anything. |
+| `design-system/` | The color palette page, the design tokens (colors, fonts, shadows) and a guide to what each color means. See its [README](design-system/README.md). |
 
 ## How to open the prototype
 
@@ -25,3 +26,4 @@ The prototype uses sample data only. Nothing is saved and no real payments or em
 
 - Figma: https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P
 - Screen pictures: see the [`screens/`](screens/) folder.
+- Colors and fonts: see the [`design-system/`](design-system/) folder. Double-click `design-system/palette.html` to view the palette.
