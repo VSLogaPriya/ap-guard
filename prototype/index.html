@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AP Guard — Finance Operations Workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#ECEBF5}
+a{color:#5B4BDB}a:hover{color:#4835B0}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #CCCCD8;background:#FFFFFF;color:#181830;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F5F4FC}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13px}
+.btn-lg{min-height:44px;padding:0 18px}
+.btn-primary{background:#5B4BDB;border-color:#5B4BDB;color:#FFFFFF}
+.btn-primary:hover{background:#4835B0}
+.btn-approve{background:#0B7A60;border-color:#0B7A60;color:#FFFFFF}
+.btn-approve:hover{background:#075E4A}
+.btn-danger{background:#FFFFFF;border-color:#FAD2D6;color:#B42330}
+.btn-danger:hover{background:#FDECEE}
+.btn-reject{background:#C9303C;border-color:#C9303C;color:#FFFFFF}
+.btn-reject:hover{background:#B42330}
+.btn-inspect{color:#5B4BDB;border-color:#CCCCD8}
+.btn-inspect:hover{background:#F7F6FC}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-approve:disabled:hover{background:#0B7A60}
+.btn-reject:disabled:hover{background:#C9303C}
+.btn-danger:disabled:hover{background:#FFFFFF}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg-btn:focus-visible,.swrow:focus-visible,.role-card:focus-visible{outline:2px solid #4835B0;outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.p-check::before{display:none}
+.pill-wrap{white-space:normal}
+.p-green{background:#E6FAF4;color:#0B7A60;border-color:#B9EBDB}
+.p-amber{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+.p-red{background:#FDECEE;color:#B42330;border-color:#FAD2D6}
+.p-neutral{background:#F5F4FC;color:#45455F;border-color:#E4E4F0}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CCCCD8;background:#FFFFFF;color:#45455F;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#8A8AA0;color:#181830}
+.chip-on{background:#181830;border-color:#181830;color:#FFFFFF}
+.chip-on:hover{border-color:#181830;color:#FFFFFF}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:16px 2px 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:transparent;color:#5B5B76;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#181830}
+.tab-on{color:#181830;border-bottom-color:#5B4BDB}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:#E4E4F0;color:#45455F;font-size:12px;font-weight:700}
+.tab-on .count{background:#5B4BDB;color:#FFFFFF}
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:#F5F4FC;border:1px solid #E4E4F0;flex-wrap:wrap}
+.seg-btn{min-height:32px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:#5B5B76;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.seg-btn:hover{color:#181830}
+.seg-on{background:#FFFFFF;color:#181830;font-weight:600;box-shadow:0 1px 2px rgba(24,24,48,.12),0 0 0 1px #E4E4F0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;padding:10px 14px;background:#ECEBF5;color:#5B5B76;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid #E4E4F0;white-space:nowrap}
+.t td{padding:14px;border-bottom:1px solid #E4E4F0;vertical-align:middle;color:#181830;line-height:1.45}
+.t tbody tr:last-child td{border-bottom:0}
+.t-sm{font-size:13px}
+.t-sm th{padding:9px 12px;font-size:11px}
+.t-sm td{padding:10px 12px}
+.t-box{border:1px solid #E4E4F0;border-radius:10px}
+.diff{background:#FEF5F6}
+.val-bad{font-weight:600;color:#9B1D29}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.swrow{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 4px;border:0;background:transparent;color:#92400E;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.swrow .track{position:relative;width:40px;height:24px;border-radius:999px;background:#CCCCD8;flex:none}
+.swrow .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(24,24,48,.3);transition:left .15s ease}
+.swrow-on{color:#0B7A60}
+.swrow-on .track{background:#0B7A60}
+.swrow-on .track::after{left:19px}
+.field{width:100%;border:1px solid #CCCCD8;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;color:#181830;background:#FFFFFF}
+.field::placeholder{color:#6E6E88}
+.field:focus{outline:2px solid #4835B0;outline-offset:0;border-color:#4835B0}
+.role-card{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:20px;border-radius:14px;border:1px solid #E4E4F0;background:#FFFFFF;color:#181830;text-align:left;cursor:pointer}
+.role-card:hover{border-color:#8A8AA0}
+.role-card-on{border-color:#5B4BDB;box-shadow:0 0 0 3px #F2F0FE}
+.role-card-on:hover{border-color:#5B4BDB}
+.h{font-size:12px;line-height:1.45;color:#5B5B76}
+.h-good{font-size:12px;line-height:1.45;color:#0B7A60;font-weight:600}
+.h-bad{font-size:12px;line-height:1.45;color:#B42330;font-weight:600}
+.sel{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 34px 0 12px;border:1px solid #CCCCD8;border-radius:8px;background:#FFFFFF;color:#181830;font-size:13px;font-weight:500;cursor:pointer}
+.sel-old{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:#181830;font-size:13px;font-weight:500;cursor:pointer}
+.sel:hover{border-color:#8A8AA0}
+.sel:focus-visible{outline:2px solid #4835B0;outline-offset:1px}
+.sel-sm{min-height:32px;padding:0 30px 0 10px}
+.selw{position:relative;display:inline-flex;align-items:center;flex:none}
+.selw .chev{position:absolute;right:12px;top:50%;margin-top:-6px;pointer-events:none}
+.selw-sm .chev{right:10px}
+.p-yellow{background:#FEFCE8;color:#854D0E;border-color:#FDE68A}
+.p-orange{background:#FFF7ED;color:#C2410C;border-color:#FDBA74}
+.ofield{display:flex;flex-direction:column;gap:3px}
+.flabel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#5B5B76}
+.pg{min-width:32px;min-height:32px;padding:0 10px;border-radius:7px;border:1px solid #E4E4F0;background:#FFFFFF;color:#45455F;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.pg:hover{background:#F5F4FC}
+.pg-on{background:#181830;border-color:#181830;color:#FFFFFF}
+.pg-on:hover{background:#181830}
+.pg:disabled{opacity:.45;cursor:not-allowed;background:#FFFFFF}
+.pg:focus-visible,.prof:focus-visible,.menu-item:focus-visible{outline:2px solid #4835B0;outline-offset:2px}
+.prof{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:#181830;cursor:pointer;text-align:left}
+.prof:hover{background:#ECEBF5;border-color:#E4E4F0}
+.menu{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:280px;background:#FFFFFF;border:1px solid #E4E4F0;border-radius:12px;box-shadow:0 16px 40px rgba(24,24,48,.16);padding:6px;display:flex;flex-direction:column}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#181830;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.menu-item:hover{background:#F5F4FC}
+.menu-on{font-weight:700}
+.btn-verify{color:#0B7A60;border-color:#B9EBDB}
+.btn-verify:hover{background:#E6FAF4}
+.btn-verify-solid{background:#0B7A60;border-color:#0B7A60;color:#FFFFFF;font-weight:600;min-width:84px}
+.btn-verify-solid:hover{background:#075E4A}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn-hold{color:#92400E;border-color:#FDE68A;background:#FFFFFF}
+.btn-hold:hover{background:#FFFBEB}
+.btn-hold-solid{background:#92400E;border-color:#92400E;color:#FFFFFF}
+.btn-hold-solid:hover{background:#92400E}
+.btn-hold-solid:disabled:hover{background:#92400E}
+.btn-ghost{border-color:transparent;color:#5B4BDB}
+.btn-ghost:hover{background:#F7F6FC}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font-size:12px;color:#5B5B76;margin-top:2px}
+
+/* ===== AP Guard skin: tokens ===== */
+:root{
+ --canvas:#F5F4FC;--surface:#FFFFFF;--surface-2:#ECEBF5;--line:#E4E4F0;--line-strong:#CCCCD8;--row-hover:#F7F6FC;
+ --ink:#181830;--ink-2:#5B5B76;--ink-3:#6E6E88;
+ --brand:#5B4BDB;--brand-hover:#4835B0;--brand-subtle:#F2F0FE;--accent:#8E7FF0;--accent-tint:#F2F0FE;
+ --elev1:0 1px 2px rgba(24,24,48,.04),0 1px 3px rgba(24,24,48,.03);
+ --elev1-hover:0 4px 10px -2px rgba(24,24,48,.07);
+ --elev2:0 4px 12px -2px rgba(24,24,48,.08),0 2px 4px -1px rgba(24,24,48,.04);
+ --elev3:0 20px 40px -8px rgba(24,24,48,.16),0 8px 16px -4px rgba(24,24,48,.06);
+}
+body{background:var(--canvas);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-0.02em;color:var(--ink)}
+.num,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.mono{font-size:12.5px}
+/* elevation */
+.elev1{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--elev1)}
+.kpi{transition:box-shadow .15s ease,border-color .15s ease}
+.kpi:hover{box-shadow:var(--elev1-hover);border-color:var(--line-strong)}
+.foot2{box-shadow:0 -4px 12px -2px rgba(24,24,48,.08),0 -2px 4px -1px rgba(24,24,48,.04);position:relative;z-index:1}
+.menu{border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--elev2)}
+/* buttons */
+.btn{border-radius:7px;border-color:var(--line-strong);color:var(--ink);font-weight:600}
+.btn:hover{background:var(--row-hover);border-color:#B4B4C6}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn-inspect{background:#FFFFFF;color:var(--brand);border-color:var(--line-strong)}
+.btn-inspect:hover{background:var(--brand-subtle);border-color:#CBC3FA}
+.btn-ghost{color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg-btn:focus-visible,.pg:focus-visible,.sel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 4px var(--accent-tint)}
+.field:focus{outline:2px solid var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+.chip-on{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand)}
+.chip-on:hover{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand)}
+/* tabs */
+.tab{color:var(--ink-2)}
+.tab:hover{color:var(--ink)}
+.tab-on{color:var(--ink);border-bottom-color:var(--brand)}
+.count{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.tab-on .count{background:var(--brand);color:#FFFFFF;border-color:var(--brand)}
+/* tables */
+.t{font-size:14px}
+.t th{background:var(--surface-2);color:var(--ink-2);border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.05em}
+.t td{border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
+.t-sm td{font-size:13px}
+.t tbody tr:hover td{background:var(--row-hover)}
+.t tbody tr:hover td.diff{background:#FDECEE}
+.t-box{border:1px solid var(--line);border-radius:8px}
+.sel{border-color:var(--line-strong);border-radius:7px;color:var(--ink)}
+.pg{border-color:var(--line-strong);color:var(--ink)}
+.pg-on,.pg-on:hover{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.sub{color:var(--ink-3)}
+.h{color:var(--ink-3)}
+.flabel{color:var(--ink-2)}
+/* semantic pills: tint + 1px border + dot */
+.pill{--dot:currentColor;font-weight:600}
+.pill::before{background:var(--dot)}
+.p-green{background:#E6FAF4;color:#075E4A;border-color:#A6E3CF;--dot:#0B7A60}
+.p-yellow,.p-amber,.p-orange{background:#FFFBEB;color:#854D0E;border-color:#FCD98A;--dot:#B45309}
+.p-red{background:#FDECEE;color:#9B1D29;border-color:#F5BEC4;--dot:#C9303C}
+.p-info{background:#EBEFFB;color:#2F4482;border-color:#C9D3F2;--dot:#4860B4}
+.p-neutral,.pill:not(.p-info):not(.p-green):not(.p-yellow):not(.p-amber):not(.p-orange):not(.p-red){background:#ECEBF5;color:#45455F;border-color:#DCDCEA;--dot:#6E6E88}
+
+/* keep semantic button colours above the generic .btn skin */
+.btn.btn-approve,.btn.btn-verify-solid{background:#0B7A60;border-color:#0B7A60;color:#FFFFFF}
+.btn.btn-approve:hover,.btn.btn-verify-solid:hover{background:#075E4A;border-color:#075E4A}
+.btn.btn-approve:disabled:hover{background:#0B7A60}
+.btn.btn-reject{background:#C9303C;border-color:#C9303C;color:#FFFFFF}
+.btn.btn-reject:hover{background:#9B1D29;border-color:#9B1D29}
+.btn.btn-reject:disabled:hover{background:#C9303C}
+.btn.btn-danger{background:#FFFFFF;border-color:#F5BEC4;color:#9B1D29}
+.btn.btn-danger:hover{background:#FDECEE}
+.btn.btn-hold{background:#FFFFFF;border-color:#FCD98A;color:#854D0E}
+.btn.btn-hold:hover{background:#FFFBEB}
+.btn.btn-hold-solid{background:#B45309;border-color:#B45309;color:#FFFFFF}
+.btn.btn-hold-solid:hover{background:#92400E}
+.btn.btn-primary{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.btn.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+</style>
+</helmet>
+<div class="app" style="min-height: 100vh; background: #F5F4FC; color: #181830; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E4F0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<div style="width: 38px; height: 38px; border-radius: 10px; background: #5B4BDB; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 16px; font-weight: 700; letter-spacing: -0.01em">AP Guard</span>
+<span style="font-size: 12px; color: #5B5B76">Invoice &amp; Fraud Review · Sahyadri Industries</span>
+</div>
+</div>
+<div style="position: relative; display: flex; align-items: center; gap: 12px">
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+<label class="flabel" style="gap: 8px">Team
+<span class="selw"><select class="sel" value="{{ team }}" onChange="{{ onTeam }}" aria-label="Team view" style="min-width: 200px; font-weight: 600">
+<sc-for list="{{ teamOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</label>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: #E4E4F0"></span>
+<div title="Signed in as {{ me.name }} · {{ me.title }} (manager account)" aria-label="Signed in as {{ me.name }}, {{ me.title }}" style="display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F2F0FE; color: #4835B0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">{{ me.initials }}</span>
+<span style="display: flex; flex-direction: column; gap: 1px; line-height: 1.25">
+<span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{ me.name }}</span>
+<span style="font-size: 12px; color: #5B5B76; white-space: nowrap">{{ me.title }} · Signed in</span>
+</span>
+</div>
+<button class="btn btn-sm" onClick="{{ signOut }}" aria-label="Log out" style="gap: 6px; color: #45455F">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
+<span>Log out</span>
+</button>
+</sc-if>
+</div>
+</div>
+</header>
+
+<sc-if value="{{ notSignedIn }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 1360px; margin: 0 auto; padding: 96px 32px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #E4E4F0; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #5B4BDB; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em">You have signed out</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5B5B76">Sign in again with your Sahyadri Industries account to return to the workspace.</p>
+</div>
+<button class="btn btn-primary btn-lg" onClick="{{ signBackIn }}" style="width: 100%">Sign in with company SSO</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 1360px; margin: 0 auto; padding: 28px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 820px">
+<h1 style="margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700">Finance Operations Workspace</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5B5B76">{{ teamDesc }}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+<div class="elev1 kpi" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #5B5B76">{{ k.label }}</span>
+<span class="{{ k.pillCls }}">{{ k.tag }}</span>
+</span>
+<span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #181830; font-variant-numeric: tabular-nums">{{ k.value }}</span>
+<span style="font-size: 12px; color: #5B5B76">{{ k.sub }}</span>
+</div>
+</sc-for>
+</div>
+
+<section class="elev1" style="overflow: hidden">
+<div role="tablist" aria-label="Workspace views" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 0 24px; border-bottom: 1px solid #E4E4F0">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+<button role="tab" class="{{ tb.cls }}" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}">{{ tb.label }}<span class="count">{{ tb.count }}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 24px; border-bottom: 1px solid #E4E4F0">
+<div style="position: relative; width: 300px; max-width: 100%">
+<label for="f-search" class="sr">Search this table</label>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="f-search" class="field" type="search" placeholder="{{ fb.placeholder }}" value="{{ fb.q }}" onChange="{{ fb.onQ }}" style="padding-left: 36px; min-height: 40px">
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px">
+<label class="flabel">Status
+<span class="selw"><select class="sel" value="{{ fb.status }}" onChange="{{ fb.onStatus }}">
+<sc-for list="{{ fb.statusOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</label>
+<label class="flabel">Date
+<span class="selw"><select class="sel" value="{{ fb.date }}" onChange="{{ fb.onDate }}">
+<sc-for list="{{ fb.dateOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</label>
+<sc-if value="{{ fb.showRisk }}" hint-placeholder-val="{{ true }}">
+<label class="flabel">Risk
+<span class="selw"><select class="sel" value="{{ fb.risk }}" onChange="{{ fb.onRisk }}">
+<sc-for list="{{ fb.riskOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</label>
+</sc-if>
+<sc-if value="{{ fb.active }}" hint-placeholder-val="{{ false }}">
+<button class="btn btn-sm btn-ghost" onClick="{{ fb.clear }}">Clear filters</button>
+</sc-if>
+<button class="btn btn-sm" onClick="{{ downloadCsv }}" aria-label="Download this table as CSV" style="gap: 6px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+Download CSV
+</button>
+</div>
+</div>
+
+<sc-if value="{{ isQueue }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 24px; background: #ECEBF5; border-bottom: 1px solid #E4E4F0; font-size: 13px; color: #45455F">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #181830">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
+Approval limits
+</span>
+<span>Touchless ceiling <strong>₹2,00,000</strong></span>
+<span aria-hidden="true" style="color: #8A8AA0">·</span>
+<span>Controlled approval above <strong>₹50,000</strong></span>
+<span aria-hidden="true" style="color: #8A8AA0">·</span>
+<span>Controller sign-off above <strong>₹10,00,000</strong></span>
+</div>
+<sc-if value="{{ hasQueueRows }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1200px">
+<thead>
+<tr>
+<th scope="col" style="width: 13%; padding-left: 24px">Invoice</th><th scope="col" style="width: 20%">Why it stopped</th><th scope="col" style="width: 8%">Risk</th><th scope="col" style="width: 17%">Vendor</th><th scope="col" style="width: 10%; text-align: right">Amount</th><th scope="col" style="width: 9%">Queue</th><th scope="col" style="width: 9%">Received</th><th scope="col" style="width: 8%">Status</th><th scope="col" style="width: 6%; padding-right: 24px; text-align: right">Action</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ queueRows }}" as="r" hint-placeholder-count="6">
+<tr>
+<td class="mono" style="padding-left: 24px; font-weight: 700; font-size: 13px">{{ r.id }}</td>
+<td style="font-size: 13px; font-weight: 500; line-height: 1.45">{{ r.flag }}</td>
+<td><span class="{{ r.riskCls }}">{{ r.risk }}</span></td>
+<td><div style="font-weight: 600">{{ r.vendor }}</div><div class="num sub">{{ r.po }}</div></td>
+<td class="num" style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.amount }}</td>
+<td style="font-size: 13px; color: #45455F">{{ r.queue }}</td>
+<td style="font-size: 13px; color: #5B5B76; white-space: nowrap"><div class="num">{{ r.day }}</div><div class="num" style="font-size: 12px; margin-top: 2px">{{ r.time }}</div></td>
+<td><span class="{{ r.statusCls }}">{{ r.status }}</span></td>
+<td style="padding-right: 24px; text-align: right"><sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm btn-inspect" onClick="{{ r.open }}" aria-label="Inspect evidence for {{ r.id }}">Inspect →</button></sc-if><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #5B5B76; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Locked</span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F5F4FC; color: #5B5B76; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div>
+<span style="font-size: 16px; font-weight: 700">{{ queueEmptyTitle }}</span>
+<span style="font-size: 14px; color: #5B5B76; max-width: 460px; line-height: 1.5">{{ queueEmptyBody }}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEsc }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<div style="padding: 12px 24px; background: #ECEBF5; border-bottom: 1px solid #E4E4F0; font-size: 13px; line-height: 1.5; color: #45455F">Cases a team member could not resolve and sent to you with a <strong>Request Manager Verification</strong> note. You can approve, hold or reject each one.</div>
+<sc-if value="{{ hasEscRows }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1200px">
+<thead>
+<tr>
+<th scope="col" style="width: 12%; padding-left: 24px">Invoice</th><th scope="col" style="width: 29%">Why it stopped &amp; escalation note</th><th scope="col" style="width: 8%">Risk</th><th scope="col" style="width: 14%">Vendor</th><th scope="col" style="width: 9%; text-align: right">Amount</th><th scope="col" style="width: 9%">Queue</th><th scope="col" style="width: 8%">Escalated</th><th scope="col" style="width: 7%">Status</th><th scope="col" style="width: 6%; padding-right: 24px; text-align: right">Action</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ escRows }}" as="r" hint-placeholder-count="4">
+<tr>
+<td class="mono" style="padding-left: 24px; font-weight: 700; font-size: 13px">{{ r.id }}</td>
+<td><div style="font-size: 13px; font-weight: 600; line-height: 1.45">{{ r.flag }}</div><div class="clamp2" style="font-size: 13px; line-height: 1.45; color: #5B5B76; margin-top: 3px">“{{ r.note }}”</div></td>
+<td><span class="{{ r.riskCls }}">{{ r.risk }}</span></td>
+<td><div style="font-weight: 600">{{ r.vendor }}</div><div class="num sub">{{ r.po }}</div></td>
+<td class="num" style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.amount }}</td>
+<td style="font-size: 13px; color: #45455F">{{ r.queue }}</td>
+<td style="font-size: 13px; color: #5B5B76; white-space: nowrap"><div class="num">{{ r.day }}</div><div class="num" style="font-size: 12px; margin-top: 2px">{{ r.time }}</div></td>
+<td><span class="{{ r.statusCls }}">{{ r.status }}</span></td>
+<td style="padding-right: 24px; text-align: right"><sc-if value="{{ r.canOpen }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm btn-inspect" onClick="{{ r.open }}" aria-label="Inspect evidence for {{ r.id }}">Inspect →</button></sc-if><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #5B5B76; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Locked</span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ escEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F5F4FC; color: #5B5B76; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div>
+<span style="font-size: 16px; font-weight: 700">{{ escEmptyTitle }}</span>
+<span style="font-size: 14px; color: #5B5B76; max-width: 460px; line-height: 1.5">{{ escEmptyBody }}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAuto }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<sc-if value="{{ autoHasScope }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 24px; font-size: 13px; color: #45455F; background: #ECEBF5; border-bottom: 1px solid #E4E4F0">
+<span><strong style="color: #181830">Spot-check progress:</strong> {{ spotProgress }}</span>
+<span style="color: #5B5B76">Paid automatically after passing all 14 rules. Verify a sample each week.</span>
+</div>
+</sc-if>
+<sc-if value="{{ hasAutoRows }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1160px">
+<thead>
+<tr>
+<th scope="col" style="width: 12%; padding-left: 24px">Invoice</th>
+<th scope="col" style="width: 17%">Vendor</th>
+<th scope="col" style="width: 19%">Order &amp; match</th>
+<th scope="col" style="width: 10%; text-align: right">Amount</th>
+<th scope="col" style="width: 9%">Paid</th>
+<th scope="col" style="width: 11%">Queue</th>
+<th scope="col" style="width: 15%">Spot-check</th>
+<th scope="col" style="width: 7%; padding-right: 24px; text-align: right">Action</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ autoRows }}" as="a" hint-placeholder-count="8">
+<tr>
+<td class="mono" style="font-weight: 700; font-size: 13px; padding-left: 24px">{{ a.id }}</td>
+<td style="font-weight: 600">{{ a.vendor }}</td>
+<td><div class="num">{{ a.po }}</div><div class="sub">{{ a.match }}</div></td>
+<td class="num" style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{ a.amount }}</td>
+<td class="num" style="font-size: 13px; color: #5B5B76; white-space: nowrap">{{ a.paid }}</td>
+<td style="font-size: 13px; color: #45455F">{{ a.queue }}</td>
+<td><sc-if value="{{ a.canVerify }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm btn-verify-solid" onClick="{{ a.verify }}" aria-label="Verify {{ a.id }}">Verify</button></sc-if><sc-if value="{{ a.isVerified }}" hint-placeholder-val="{{ false }}"><span class="pill p-green p-check" title="Locked in the audit log">✓ Verified</span></sc-if></td>
+<td style="padding-right: 24px; text-align: right"><button class="btn btn-sm btn-inspect" onClick="{{ a.open }}" aria-label="Inspect evidence for {{ a.id }}">Inspect →</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ autoEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F5F4FC; color: #5B5B76; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path></svg></div>
+<span style="font-size: 16px; font-weight: 700">{{ autoEmptyTitle }}</span>
+<span style="font-size: 14px; color: #5B5B76; max-width: 460px; line-height: 1.5">{{ autoEmptyBody }}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAudit }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 24px; border-bottom: 1px solid #E4E4F0">
+<div style="display: flex; align-items: flex-start; gap: 12px; max-width: 760px">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #F5F4FC; color: #181830; display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600">Append-only record of every team and manager action</span>
+<span style="font-size: 13px; color: #5B5B76; line-height: 1.5">Entries are never edited or deleted. A manager reversal adds a new “Reversed by Manager” entry and keeps the original. Each entry is linked to the one before it, so any change to a past entry breaks the chain.</span>
+</span>
+</div>
+<span class="{{ chainCls }}">{{ chainLabel }}</span>
+</div>
+<div style="padding: 10px 24px; font-size: 13px; line-height: 1.5; color: #5B5B76; background: #ECEBF5; border-bottom: 1px solid #E4E4F0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px"><span>{{ auditScopeNote }}</span><span style="font-weight: 600; color: #45455F">↓ Newest entries first</span></div>
+<sc-if value="{{ hasAuditRows }}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1200px">
+<thead>
+<tr>
+<th scope="col" style="width: 4%; padding-left: 24px">#</th>
+<th scope="col" style="width: 12%">Timestamp</th>
+<th scope="col" style="width: 10%">Invoice</th>
+<th scope="col" style="width: 14%">Risk flag</th>
+<th scope="col" style="width: 11%">Action taken</th>
+<th scope="col" style="width: 10%">Actioned by</th>
+<th scope="col" style="width: 15%">Reason / Call-back ID</th>
+<th scope="col" style="width: 8%">Record ID</th>
+<th scope="col" style="width: 8%">Override</th>
+<th scope="col" style="width: 8%; padding-right: 24px; text-align: right">Action</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ auditRows }}" as="e" hint-placeholder-count="6">
+<tr>
+<td class="num" style="padding-left: 24px; color: #5B5B76; font-variant-numeric: tabular-nums">{{ e.seq }}</td>
+<td class="num" style="font-size: 12px; line-height: 1.5; color: #5B5B76">{{ e.at }}</td>
+<td><div class="mono" style="font-weight: 700">{{ e.invoice }}</div><div class="num sub">{{ e.amount }}</div></td>
+<td><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><span class="{{ e.riskCls }}">{{ e.risk }}</span><span style="font-size: 13px; line-height: 1.45; color: #45455F">{{ e.flag }}</span></div></td>
+<td><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><span class="{{ e.actionCls }}">{{ e.actionLabel }}</span><span style="font-size: 12px; color: #5B5B76">{{ e.lockText }}</span></div></td>
+<td><div style="font-weight: 600">{{ e.name }}</div><div class="sub">{{ e.role }}</div></td>
+<td><div style="font-size: 13px; line-height: 1.5">{{ e.reason }}</div><div class="mono" style="margin-top: 4px; color: #5B5B76">Call-back: {{ e.cbid }}</div></td>
+<td><div class="mono" style="font-weight: 700; white-space: nowrap">{{ e.recordId }}</div><div class="mono" style="margin-top: 2px; font-size: 11.5px; color: #5B5B76; white-space: nowrap">{{ e.fingerprint }}</div></td>
+<td><span style="font-size: 12px; color: #5B5B76">{{ e.overrideNote }}</span></td>
+<td style="padding-right: 24px; text-align: right"><button class="btn btn-sm btn-inspect" onClick="{{ e.open }}" aria-label="Inspect {{ e.recordId }}">Inspect →</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+<sc-if value="{{ auditEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><span style="font-size: 16px; font-weight: 700">{{ auditEmptyTitle }}</span><span style="font-size: 14px; color: #5B5B76; max-width: 460px; line-height: 1.5">{{ auditEmptyBody }}</span></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ pg.show }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 24px; border-top: 1px solid #E4E4F0; background: #FFFFFF">
+<span style="font-size: 13px; color: #5B5B76; font-variant-numeric: tabular-nums">{{ pg.summary }}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px">
+<label class="flabel" style="font-weight: 500">Rows per page
+<span class="selw selw-sm"><select class="sel sel-sm" value="{{ pg.size }}" onChange="{{ pg.onSize }}">
+<option value="10">10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</label>
+<nav aria-label="Pagination" style="display: flex; align-items: center; gap: 4px">
+<button class="pg" onClick="{{ pg.prev }}" disabled="{{ pg.atFirst }}" aria-label="Previous page">‹ Previous</button>
+<sc-for list="{{ pg.pages }}" as="pp" hint-placeholder-count="2">
+<button class="{{ pp.cls }}" aria-current="{{ pp.current }}" onClick="{{ pp.pick }}">{{ pp.n }}</button>
+</sc-for>
+<button class="pg" onClick="{{ pg.next }}" disabled="{{ pg.atLast }}" aria-label="Next page">Next ›</button>
+</nav>
+</div>
+</div>
+</sc-if>
+</section>
+
+</main>
+</sc-if>
+
+<sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40">
+<button aria-label="Close evidence drawer" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(24, 24, 48, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); cursor: pointer"></button>
+<aside role="dialog" aria-modal="true" aria-label="Evidence for {{ d.id }}" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(820px, 100%); background: #FFFFFF; display: flex; flex-direction: column; border-left: 1px solid #CCCCD8; box-shadow: var(--elev3)">
+<div style="padding: 20px 24px 18px; border-bottom: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex: 1; min-width: 0">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em"><span class="mono" style="font-size: 20px; font-weight: 500">{{ d.id }}</span> · {{ d.vendor }}</h2>
+<span class="num" style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ d.amount }}</span>
+</div>
+<button class="btn" onClick="{{ closeDrawer }}" aria-label="Close" style="width: 40px; padding: 0; flex: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="{{ d.riskCls }}">{{ d.riskLabel }}</span>
+<span class="{{ d.statusCls }}">{{ d.status }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.5">
+<span style="font-weight: 600">{{ d.flag }}</span>
+<span style="font-size: 13px; color: #5B5B76">Stopped by {{ d.rule }}</span>
+</div>
+</div>
+
+<div class="drawer-body" style="flex: 1; min-height: 0; overflow-y: auto; padding: 22px 24px 40px; display: flex; flex-direction: column; gap: 24px; scroll-behavior: smooth; overscroll-behavior: contain">
+<sc-if value="{{ d.isEsc }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #CCCCD8; border-left: 4px solid #5B4BDB">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #45455F">Request Manager Verification</span>
+<span style="font-size: 14px; line-height: 1.55; color: #181830">“{{ d.escNote }}”</span>
+<span style="font-size: 12px; color: #5B5B76">Escalated by <strong style="color: #45455F">{{ d.escBy }}</strong> · {{ d.escTeam }} · {{ d.escAt }}</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 10px; border: 1px solid #E4E4F0">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #45455F">Ownership &amp; Activity</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px">
+<sc-for list="{{ d.own }}" as="o" hint-placeholder-count="3">
+<div class="ofield"><span style="font-size: 12px; font-weight: 600; color: #5B5B76">{{ o.k }}</span><span style="font-size: 14px; font-weight: 600">{{ o.v }}</span><span style="font-size: 12px; color: #5B5B76">{{ o.s }}</span></div>
+</sc-for>
+</div>
+<ol style="margin: 0; padding: 10px 0 0; list-style: none; border-top: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ d.trail }}" as="t" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13px; line-height: 1.45"><span class="num" style="color: #5B5B76; white-space: nowrap; font-variant-numeric: tabular-nums">{{ t.at }}</span><span><strong>{{ t.who }}</strong> <span style="color: #5B5B76">({{ t.role }})</span> · {{ t.what }}</span></li>
+</sc-for>
+</ol>
+</div>
+<sc-if value="{{ d.hasHold }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 10px; background: #FFFBEB; border: 1px solid #FDE68A">
+<span style="font-size: 13px; font-weight: 700; color: #92400E">Payment on hold</span>
+<span style="font-size: 13px; line-height: 1.5; color: #45455F">{{ d.holdNote }}</span>
+</div>
+</sc-if>
+<div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #ECEBF5; border: 1px solid #E4E4F0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5B76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700">Why it stopped</span>
+<span style="font-size: 14px; line-height: 1.55; color: #45455F">{{ d.why }}</span>
+</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 20px">
+<sc-for list="{{ d.facts }}" as="f" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; font-weight: 600; color: #5B5B76">{{ f.k }}</span>
+<span style="font-size: 14px; font-weight: 500">{{ f.v }}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">Conflicting values, side by side</h3>
+<span style="font-size: 12px; color: #5B5B76">{{ d.diffCount }}</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t t-sm t-box" style="min-width: 600px">
+<thead>
+<tr>
+<th scope="col" style="width: 24%">Field</th>
+<th scope="col" style="width: 30%">{{ d.leftLabel }}</th>
+<th scope="col" style="width: 30%">{{ d.rightLabel }}</th>
+<th scope="col" style="width: 16%">Check</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ d.fieldRows }}" as="fr" hint-placeholder-count="5">
+<tr>
+<th scope="row" class="{{ fr.bg }}" style="text-align: left; font-weight: 600; color: #45455F; font-size: 13px; padding: 10px 12px; border-bottom: 1px solid #E4E4F0; text-transform: none; letter-spacing: 0; white-space: normal">{{ fr.f }}</th>
+<td class="{{ fr.bg }}"><span class="{{ fr.valCls }}">{{ fr.a }}</span></td>
+<td class="{{ fr.bg }}"><span class="{{ fr.valCls }}">{{ fr.b }}</span></td>
+<td class="{{ fr.bg }}"><span class="{{ fr.tagCls }}">{{ fr.tag }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">PO comparison lines</h3>
+<span class="num" style="font-size: 12px; color: #5B5B76">{{ d.po }}</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t t-sm t-box" style="min-width: 640px">
+<thead>
+<tr>
+<th scope="col" style="width: 7%">Line</th>
+<th scope="col" style="width: 33%">Description</th>
+<th scope="col" style="width: 10%; text-align: right">PO qty</th>
+<th scope="col" style="width: 10%; text-align: right">Inv qty</th>
+<th scope="col" style="width: 12%; text-align: right">PO rate</th>
+<th scope="col" style="width: 12%; text-align: right">Inv rate</th>
+<th scope="col" style="width: 16%">Line check</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ d.lineRows }}" as="ln" hint-placeholder-count="2">
+<tr>
+<td class="{{ ln.bg }}" style="color: #5B5B76">{{ ln.n }}</td>
+<td class="{{ ln.bg }}">{{ ln.d }}</td>
+<td class="num {{ ln.bg }}" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.pq }}</td>
+<td class="num {{ ln.bg }}" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.iq }}</td>
+<td class="num {{ ln.bg }}" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.pr }}</td>
+<td class="num {{ ln.bg }}" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.ir }}</td>
+<td class="{{ ln.bg }}"><span class="{{ ln.tagCls }}">{{ ln.tag }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #5B5B76">AP Guard shows the evidence and the rule that fired. It does not recommend an outcome: the decision, and the accountability for it, sit with the named person in the audit log.</p>
+</div>
+
+<div class="foot2" style="padding: 16px 24px 20px; border-top: 1px solid #CCCCD8; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ d.showFriction }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; color: #45455F">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<span>{{ d.frictionNote }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ d.live }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+<button class="btn btn-danger btn-lg" onClick="{{ openReject }}">Reject &amp; Notify Vendor</button>
+<sc-if value="{{ d.canHold }}" hint-placeholder-val="{{ true }}"><button class="btn btn-hold btn-lg" onClick="{{ openHold }}">Hold Payment</button></sc-if>
+<button class="btn btn-approve btn-lg" onClick="{{ openApprove }}">Approve &amp; Release to ERP</button>
+</div>
+</sc-if>
+<sc-if value="{{ d.readOnly }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 13px; color: #5B5B76">Read-only view of audit entry <span class="mono" style="font-weight: 700; color: #45455F">{{ d.auditRec }}</span></span>
+<div style="display: flex; gap: 12px">
+<sc-if value="{{ d.canReverse }}" hint-placeholder-val="{{ false }}"><button class="btn btn-danger btn-lg" onClick="{{ d.reverse }}">Reverse Decision</button></sc-if>
+<button class="btn btn-lg" onClick="{{ closeDrawer }}">Close</button>
+</div>
+</div>
+</sc-if>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ autoDrawerOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40">
+<button aria-label="Close evidence drawer" onClick="{{ closeAuto }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(24, 24, 48, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); cursor: pointer"></button>
+<aside role="dialog" aria-modal="true" aria-label="Evidence for {{ ad.id }}" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(820px, 100%); background: #FFFFFF; display: flex; flex-direction: column; border-left: 1px solid #CCCCD8; box-shadow: var(--elev3)">
+<div style="padding: 20px 24px 18px; border-bottom: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex: 1; min-width: 0">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em"><span class="mono" style="font-size: 20px; font-weight: 500">{{ ad.id }}</span> · {{ ad.vendor }}</h2>
+<span class="num" style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ ad.amount }}</span>
+</div>
+<button class="btn" onClick="{{ closeAuto }}" aria-label="Close" style="width: 40px; padding: 0; flex: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span class="{{ ad.spotCls }}">{{ ad.spotLabel }}</span>
+<span style="font-size: 13px; color: #45455F"><strong>Paid automatically after passing all 14 rules</strong> · Post-payment quality check · Paid {{ ad.paid }}</span>
+</div>
+</div>
+
+<div class="drawer-body" style="flex: 1; min-height: 0; overflow-y: auto; padding: 22px 24px 40px; display: flex; flex-direction: column; gap: 24px; scroll-behavior: smooth; overscroll-behavior: contain">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 10px; border: 1px solid #E4E4F0">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #45455F">Ownership &amp; Activity</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 20px">
+<sc-for list="{{ ad.own }}" as="o" hint-placeholder-count="3">
+<div class="ofield"><span style="font-size: 12px; font-weight: 600; color: #5B5B76">{{ o.k }}</span><span style="font-size: 14px; font-weight: 600">{{ o.v }}</span><span style="font-size: 12px; color: #5B5B76">{{ o.s }}</span></div>
+</sc-for>
+</div>
+<ol style="margin: 0; padding: 10px 0 0; list-style: none; border-top: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ ad.trail }}" as="t" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13px; line-height: 1.45"><span class="num" style="color: #5B5B76; white-space: nowrap; font-variant-numeric: tabular-nums">{{ t.at }}</span><span><strong>{{ t.who }}</strong> <span style="color: #5B5B76">({{ t.role }})</span> · {{ t.what }}</span></li>
+</sc-for>
+</ol>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 20px">
+<sc-for list="{{ ad.facts }}" as="f" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; font-weight: 600; color: #5B5B76">{{ f.k }}</span>
+<span style="font-size: 14px; font-weight: 500">{{ f.v }}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">PO comparison lines</h3>
+<span style="font-size: 12px; color: #5B5B76">{{ ad.matchNote }}</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t t-sm t-box" style="min-width: 640px">
+<thead>
+<tr>
+<th scope="col" style="width: 7%">Line</th>
+<th scope="col" style="width: 33%">Description</th>
+<th scope="col" style="width: 11%; text-align: right">PO qty</th>
+<th scope="col" style="width: 11%; text-align: right">{{ ad.recvLabel }}</th>
+<th scope="col" style="width: 11%; text-align: right">Inv qty</th>
+<th scope="col" style="width: 13%; text-align: right">Rate (PO = Inv)</th>
+<th scope="col" style="width: 14%">Line check</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ ad.lineRows }}" as="ln" hint-placeholder-count="2">
+<tr>
+<td style="color: #5B5B76">{{ ln.n }}</td>
+<td>{{ ln.d }}</td>
+<td class="num" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.q }}</td>
+<td class="num" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.q }}</td>
+<td class="num" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.q }}</td>
+<td class="num" style="text-align: right; font-variant-numeric: tabular-nums">{{ ln.r }}</td>
+<td><span class="pill p-green">Match</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700">Deterministic rules</h3>
+<span style="font-size: 13px; font-weight: 600; color: #0B7A60">14 of 14 passed</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t t-sm t-box" style="min-width: 640px">
+<thead>
+<tr>
+<th scope="col" style="width: 9%">Rule</th>
+<th scope="col" style="width: 44%">Check</th>
+<th scope="col" style="width: 33%">Evidence</th>
+<th scope="col" style="width: 14%">Result</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ ad.ruleRows }}" as="rr" hint-placeholder-count="14">
+<tr>
+<td class="mono" style="color: #5B5B76">{{ rr.id }}</td>
+<td>{{ rr.label }}</td>
+<td style="color: #5B5B76">{{ rr.ev }}</td>
+<td><span class="pill p-green">Passed</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #5B5B76">Nothing to approve here: the invoice was paid automatically. Marking it Verified records that a person re-checked this evidence by hand. It is locked in the audit log and cannot be undone.</p>
+</div>
+
+<div class="foot2" style="padding: 14px 24px 18px; border-top: 1px solid #CCCCD8; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<sc-if value="{{ ad.canVerify }}" hint-placeholder-val="{{ true }}"><button class="btn btn-lg btn-verify-solid" onClick="{{ ad.verify }}">Verify</button></sc-if>
+<sc-if value="{{ ad.verified }}" hint-placeholder-val="{{ false }}"><div role="note" style="flex: 1; min-width: 260px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: #E6FAF4; border: 1px solid #B9EBDB; color: #075E4A; font-size: 14px; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span><strong>✓ Verified &amp; Locked</strong> by {{ ad.verifiedBy }} on {{ ad.verifiedAt }}</span></div></sc-if>
+<button class="btn btn-lg" onClick="{{ closeAuto }}">Close</button>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 56px 16px; overflow-y: auto; background: rgba(24, 24, 48, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px)">
+<div role="dialog" aria-modal="true" aria-labelledby="ap-modal-title" style="width: 100%; max-width: 600px; background: #FFFFFF; border-radius: 10px; border: 1px solid #CCCCD8; box-shadow: var(--elev3); display: flex; flex-direction: column">
+<div style="padding: 20px 24px 16px; border-bottom: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 6px">
+<h2 id="ap-modal-title" style="margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em">{{ m.title }}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5B5B76">{{ m.sub }}</p>
+</div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 14px; border-radius: 10px; background: #ECEBF5; border: 1px solid #E4E4F0; font-size: 13px">
+<span><span class="mono" style="font-weight: 500">{{ d.id }}</span> · {{ d.vendor }}</span>
+<span class="num" style="font-weight: 700; font-variant-numeric: tabular-nums">{{ d.amount }}</span>
+</div>
+<sc-if value="{{ m.friction }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #45455F">Why this approval is controlled</span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #45455F">
+<sc-for list="{{ m.triggers }}" as="tg" hint-placeholder-count="2">
+<li><strong style="color: #181830">{{ tg.key }}:</strong> {{ tg.text }}</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+<sc-if value="{{ m.hasChips }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #45455F">Common reasons</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ m.chips }}" as="rc" hint-placeholder-count="4">
+<button class="chip" onClick="{{ rc.pick }}">{{ rc.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ap-reason" style="font-size: 14px; font-weight: 600">{{ m.reasonLabel }}</label>
+<textarea id="ap-reason" class="field" rows="4" placeholder="{{ m.reasonPlaceholder }}" value="{{ reason }}" onChange="{{ onReason }}" style="resize: vertical"></textarea>
+<span class="{{ m.reasonHelpCls }}">{{ m.reasonHelp }}</span>
+</div>
+<sc-if value="{{ m.friction }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ap-cbid" style="font-size: 14px; font-weight: 600">Call-Back Verification Reference ID</label>
+<input id="ap-cbid" class="field mono" type="text" autocomplete="off" placeholder="CB-261215-014" value="{{ cbid }}" onChange="{{ onCbid }}" style="font-size: 14px">
+<span class="h">Enter the Call Log ID generated when calling the vendor's registered Master phone number (e.g., CB-261215-014).</span>
+<sc-if value="{{ m.hasCbStatus }}" hint-placeholder-val="{{ false }}"><span class="{{ m.cbHelpCls }}">{{ m.cbHelp }}</span></sc-if>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid #FDE68A; background: #FFFBEB">
+<input id="ap-attest" type="checkbox" checked="{{ attest }}" onChange="{{ onAttest }}" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #0B7A60">
+<label for="ap-attest" style="font-size: 13px; line-height: 1.5; color: #45455F">I called the vendor on the phone number held in the vendor master, not one printed on the invoice or in the email, and they confirmed these details.</label>
+</div>
+</sc-if>
+</div>
+<div style="padding: 16px 24px 20px; border-top: 1px solid #E4E4F0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button class="btn btn-lg" onClick="{{ closeModal }}">Cancel</button>
+<button class="{{ m.confirmCls }}" disabled="{{ m.confirmDisabled }}" onClick="{{ confirmDecision }}">{{ m.confirmLabel }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ revOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 56px 16px; overflow-y: auto; background: rgba(24, 24, 48, 0.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px)">
+<div role="dialog" aria-modal="true" aria-labelledby="ap-rev-title" style="width: 100%; max-width: 600px; background: #FFFFFF; border-radius: 10px; border: 1px solid #CCCCD8; box-shadow: var(--elev3); display: flex; flex-direction: column">
+<div style="padding: 20px 24px 16px; border-bottom: 1px solid #E4E4F0; display: flex; flex-direction: column; gap: 6px">
+<h2 id="ap-rev-title" style="margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em">Reverse this decision?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5B5B76">The original entry stays in the log exactly as recorded. A new “Reversed by Manager” entry is appended, and the invoice goes back to review for a fresh decision.</p>
+</div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; background: #ECEBF5; border: 1px solid #E4E4F0; font-size: 13px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px">
+<span><span class="mono" style="font-weight: 700">{{ rv.recordId }}</span> · <span class="mono">{{ rv.invoice }}</span></span>
+<span class="num" style="font-weight: 700; font-variant-numeric: tabular-nums">{{ rv.amount }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="{{ rv.actionCls }}">{{ rv.action }}</span><span style="color: #5B5B76">by {{ rv.name }} ({{ rv.role }}) · {{ rv.at }}</span></div>
+<span style="color: #45455F; line-height: 1.5">{{ rv.reason }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ap-rev-reason" style="font-size: 14px; font-weight: 600">Override justification</label>
+<textarea id="ap-rev-reason" class="field" rows="4" placeholder="Why is the original decision being reversed, and what new evidence supports it?" value="{{ revReason }}" onChange="{{ onRevReason }}" style="resize: vertical"></textarea>
+<span class="{{ rv.helpCls }}">{{ rv.help }}</span>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid #FAD2D6; background: #FDECEE">
+<input id="ap-rev-attest" type="checkbox" checked="{{ revAttest }}" onChange="{{ onRevAttest }}" style="width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #B42330">
+<label for="ap-rev-attest" style="font-size: 13px; line-height: 1.5; color: #45455F">I understand this override is permanent, carries my name, and will be reviewed by internal audit.</label>
+</div>
+</div>
+<div style="padding: 16px 24px 20px; border-top: 1px solid #E4E4F0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button class="btn btn-lg" onClick="{{ cancelReverse }}">Cancel</button>
+<button class="btn btn-lg btn-reject" disabled="{{ rv.disabled }}" onClick="{{ confirmReverse }}">Reverse Decision</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ verifyOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-start; justify-content: center; padding: 120px 16px; background: rgba(24, 24, 48, 0.55)">
+<div role="dialog" aria-modal="true" aria-labelledby="ap-verify-title" style="width: 100%; max-width: 480px; background: #FFFFFF; border-radius: 10px; border: 1px solid #CCCCD8; box-shadow: var(--elev3); display: flex; flex-direction: column">
+<div style="padding: 22px 24px 8px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="ap-verify-title" style="margin: 0; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em">Mark {{ vf.id }} as verified?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #45455F">Confirm you checked the PO, delivery receipt and bank details for {{ vf.vendor }} ({{ vf.amount }}).</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B5B76">This action will be locked in the Audit Log and cannot be undone.</p>
+</div>
+<div style="padding: 16px 24px 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button class="btn btn-lg" onClick="{{ cancelVerify }}">Cancel</button>
+<button class="btn btn-lg btn-approve" onClick="{{ confirmVerify }}">Confirm &amp; lock as Verified</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 80; max-width: min(440px, calc(100% - 48px)); background: #181830; color: #FFFFFF; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.45; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 12px 32px rgba(24, 24, 48, 0.3)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FE3C4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span>{{ toast }}</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+var AP_KEY = 'apguard.manager-workspace.v1';
+var CB_RE = /^CB-\d{6}-\d{3}$/i;
+
+var MANAGER = { name: 'Logapriya', title: 'Finance Ops Manager', initials: 'LP', email: 'logapriya@sahyadri-ind.example' };
+var TEAMS = {
+  clerk: { key: 'clerk', label: 'AP Clerk Team', role: 'AP Clerk', members: ['Priya Raman', 'Karthik S.'],
+    scope: 'OCR mismatches and fuzzy duplicate bills' },
+  lead: { key: 'lead', label: 'Finance Lead Team', role: 'Finance Lead', members: ['Arjun Mehta', 'Deepa Menon'],
+    scope: 'vendor bank or identity changes and invoices above the ₹2,00,000 touchless ceiling' },
+  controller: { key: 'controller', label: 'Controller Team', role: 'Controller', members: ['Kavitha Iyer', 'Vikram Rao'],
+    scope: 'high-value payments, threshold-splitting and segregation-of-duties exceptions' }
+};
+var TEAM_ORDER = ['clerk', 'lead', 'controller'];
+var TAB_ORDER = ['queue', 'esc', 'auto', 'audit'];
+var TAB_LABELS = { queue: 'Needs Human Review', esc: 'Escalated to Manager', auto: 'Auto-Approved (Touchless)', audit: 'Activity & Audit Log' };
+
+var RULES = [
+  ['R-01', 'Touchless ceiling: amount at or below ₹2,00,000'],
+  ['R-02', 'Below Controller sign-off threshold (₹10,00,000)'],
+  ['R-03', 'Remit-to bank equals vendor master'],
+  ['R-04', 'Vendor active, KYC and PAN valid'],
+  ['R-05', 'Supplier GSTIN valid and matches vendor master'],
+  ['R-06', 'PO open, approved and with balance'],
+  ['R-07', 'No duplicate or fuzzy-duplicate bill'],
+  ['R-08', 'Invoiced qty at or below received qty'],
+  ['R-09', 'Invoice rate equals PO rate on every line'],
+  ['R-10', 'Tax and totals compute correctly'],
+  ['R-11', 'OCR and AI field readings agree'],
+  ['R-12', 'Invoice date inside PO validity'],
+  ['R-13', 'Segregation of duties: vendor creator did not key the invoice'],
+  ['R-14', 'No threshold-splitting pattern in 72 hours']
+];
+
+var INVOICES = [
+  { id: 'INV-2026-0917', who: 'Arjun Mehta', vendor: 'Shree Ganesh Packaging Pvt Ltd', vendorId: 'V-10442', amount: 184500, po: 'PO-45001872', received: '14 Dec 2026, 16:42', enteredBy: 'Email intake (OCR)',
+    type: 'BANK', sev: 'high', flag: 'Bank Details Differ from Vendor Master', owner: 'lead', rule: 'R-03 · Remit-to bank must equal vendor master',
+    why: 'The remit-to bank account printed on this invoice is not the account held in the vendor master, and the remittance email domain has changed. No bank-change request is on file.',
+    leftLabel: 'On invoice', rightLabel: 'Vendor master',
+    fields: [
+      { f: 'Beneficiary', a: 'Shree Ganesh Packaging', b: 'Shree Ganesh Packaging Pvt Ltd', ok: true, tag: 'Close match' },
+      { f: 'Bank & branch', a: 'HDFC Bank, Andheri East', b: 'ICICI Bank, Bhiwandi', ok: false },
+      { f: 'IFSC', a: 'HDFC0001234', b: 'ICIC0000456', ok: false },
+      { f: 'Account no.', a: '•••• •••• 8812', b: '•••• •••• 3301', ok: false },
+      { f: 'Remittance email', a: 'accounts@shreeganesh-pack.co', b: 'accounts@shreeganeshpackaging.in', ok: false },
+      { f: 'GSTIN', a: '27AAJCS4410K1ZP', b: '27AAJCS4410K1ZP', ok: true } ],
+    lines: [ { n: 10, d: 'Corrugated packaging boxes', pq: 500, iq: 500, pr: 240, ir: 240 },
+             { n: 20, d: 'Custom print plates', pq: 2, iq: 2, pr: 32250, ir: 32250 } ] },
+  { id: 'INV-88213', who: 'Priya Raman', vendor: 'Kaveri Logistics LLP', vendorId: 'V-10871', amount: 48230, po: 'PO-45001901', received: '13 Dec 2026, 11:05', enteredBy: 'Vendor portal upload',
+    type: 'OCR', sev: 'medium', flag: 'OCR vs. AI Total Mismatch', owner: 'clerk', rule: 'R-11 · Two independent readings must agree',
+    why: 'Template OCR and the AI field reader returned different invoice totals. The other fields agree, and the line items plus IGST add up to one of the two readings.',
+    leftLabel: 'OCR reading', rightLabel: 'AI field reading',
+    fields: [
+      { f: 'Invoice total', a: '₹42,380', b: '₹48,230', ok: false },
+      { f: 'Taxable value', a: '₹40,873', b: '₹40,873', ok: true },
+      { f: 'IGST @ 18%', a: '₹7,357', b: '₹7,357', ok: true },
+      { f: 'Taxable + IGST', a: '₹48,230', b: '₹48,230', ok: true, tag: 'Computed' },
+      { f: 'Invoice date', a: '11 Dec 2026', b: '11 Dec 2026', ok: true } ],
+    lines: [ { n: 10, d: 'FTL freight Chennai → Pune, 9 MT', pq: 1, iq: 1, pr: 36500, ir: 36500 },
+             { n: 20, d: 'Loading and unloading charges', pq: 1, iq: 1, pr: 4373, ir: 4373 } ] },
+  { id: '482', who: 'Karthik S.', vendor: 'Nilgiri Office Supplies', vendorId: 'V-10215', amount: 18940, po: 'PO-45001655', received: '13 Dec 2026, 09:31', enteredBy: 'Email intake (OCR)',
+    type: 'DUP', sev: 'medium', flag: 'Fuzzy Duplicate: INV-0482 vs 482', owner: 'clerk', rule: 'R-07 · Fuzzy duplicate (number + vendor + amount)',
+    why: 'With prefixes and leading zeros removed, this bill number equals INV-0482 from the same vendor, for the same amount and date. INV-0482 was paid on 02 Dec 2026.',
+    leftLabel: 'This bill (482)', rightLabel: 'Earlier bill (INV-0482)',
+    fields: [
+      { f: 'Bill number', a: '482', b: 'INV-0482', ok: false },
+      { f: 'Normalised number', a: '482', b: '482', ok: true, tag: 'Same' },
+      { f: 'Amount', a: '₹18,940', b: '₹18,940', ok: true, tag: 'Same' },
+      { f: 'Bill date', a: '28 Nov 2026', b: '28 Nov 2026', ok: true, tag: 'Same' },
+      { f: 'PO', a: 'PO-45001655', b: 'PO-45001655', ok: true, tag: 'Same' },
+      { f: 'Payment status', a: 'Unpaid', b: 'Paid 02 Dec 2026 · UTR ••7741', ok: false } ],
+    lines: [ { n: 10, d: 'A4 copier paper, 75 gsm (box of 5 reams)', pq: 8, iq: 8, pr: 1310, ir: 1310 },
+             { n: 20, d: 'Toner cartridge, black', pq: 2, iq: 2, pr: 4230, ir: 4230 } ] },
+  { id: 'INV-AFS-3391', who: 'Kavitha Iyer', vendor: 'Apex Facility Services', vendorId: 'V-10630', amount: 49900, po: 'WO-2231', received: '13 Dec 2026, 17:48', enteredBy: 'Email intake (OCR)',
+    type: 'SPLIT', sev: 'high', flag: 'Threshold Splitting Alert', owner: 'controller', rule: 'R-14 · Same vendor, 3+ bills just under ₹50,000 in 72 h',
+    why: 'Three bills from this vendor arrived within 32 hours against one work order, each just below the ₹50,000 single-approver limit. Together they total ₹1,49,200.',
+    leftLabel: 'Amount', rightLabel: 'Received · reference',
+    fields: [
+      { f: 'INV-AFS-3389', a: '₹49,800', b: '12 Dec 2026, 10:14 · WO-2231', ok: false, tag: 'Linked' },
+      { f: 'INV-AFS-3390', a: '₹49,500', b: '13 Dec 2026, 09:02 · WO-2231', ok: false, tag: 'Linked' },
+      { f: 'INV-AFS-3391 (this)', a: '₹49,900', b: '13 Dec 2026, 17:48 · WO-2231', ok: false, tag: 'Linked' },
+      { f: 'Combined', a: '₹1,49,200', b: 'Single-approver limit ₹50,000', ok: false, tag: 'Over limit' } ],
+    lines: [ { n: 10, d: 'Deep cleaning, Plant 2 shop floor (part 3 of 3)', pq: 1, iq: 1, pr: 49900, ir: 49900 } ] },
+  { id: 'DSF/26-27/0412', who: 'Deepa Menon', vendor: 'Deccan Steel Fabricators', vendorId: 'V-10388', amount: 372000, po: 'PO-45001788', received: '12 Dec 2026, 14:20', enteredBy: 'EDI (e-invoice IRN)',
+    type: 'LIMIT', sev: 'medium', flag: 'Above Auto-Approve Limit (₹2,00,000)', owner: 'lead', rule: 'R-01 · Touchless ceiling ₹2,00,000',
+    why: 'Every matching rule passed, but the value is above the touchless ceiling, so a Finance Lead has to release it.',
+    leftLabel: 'Invoice', rightLabel: 'PO / GRN / master',
+    fields: [
+      { f: 'Amount', a: '₹3,72,000', b: '₹3,72,000 (PO)', ok: true },
+      { f: 'Vendor bank', a: 'SBI ••3390', b: 'SBI ••3390', ok: true },
+      { f: 'Goods receipt', a: 'Qty 600 + 600', b: 'GRN-77812 · 10 Dec 2026', ok: true },
+      { f: 'Approval limit', a: '₹3,72,000', b: 'Ceiling ₹2,00,000', ok: false, tag: 'Over limit', warn: true } ],
+    lines: [ { n: 10, d: 'MS fabricated brackets, IS 2062', pq: 600, iq: 600, pr: 480, ir: 480 },
+             { n: 20, d: 'Hot-dip galvanising', pq: 600, iq: 600, pr: 140, ir: 140 } ] },
+  { id: 'OIT-2026-117', who: 'Vikram Rao', vendor: 'Orbit IT Consultants', vendorId: 'V-10912', amount: 86400, po: 'PO-45001930', received: '13 Dec 2026, 19:20', enteredBy: 'r.menon (manual entry)',
+    type: 'SOD', sev: 'high', flag: 'Segregation-of-Duties Conflict', owner: 'controller', rule: 'R-13 · Vendor creator must not key its invoices',
+    why: 'The same user created this vendor in the master on 09 Dec 2026 and keyed its first invoice on 13 Dec 2026. No second person has touched either record.',
+    leftLabel: 'Vendor master event', rightLabel: 'Invoice event',
+    fields: [
+      { f: 'Performed by', a: 'r.menon (created vendor)', b: 'r.menon (keyed invoice)', ok: false, tag: 'Same user' },
+      { f: 'When', a: '09 Dec 2026, 18:55', b: '13 Dec 2026, 19:20', ok: false, tag: 'After hours', warn: true },
+      { f: 'Vendor history', a: 'Created 6 days ago', b: 'First invoice', ok: false, tag: 'New vendor', warn: true },
+      { f: 'Bank account', a: 'Kotak ••0094', b: 'Kotak ••0094', ok: true } ],
+    lines: [ { n: 10, d: 'ERP support retainer, December', pq: 1, iq: 1, pr: 60000, ir: 60000 },
+             { n: 20, d: 'On-site consultant days', pq: 2, iq: 3, pr: 8800, ir: 8800 } ] },
+  { id: 'CAC/INV/2026/5521', who: 'Kavitha Iyer', vendor: 'Coromandel Aero Components', vendorId: 'V-10104', amount: 1462000, po: 'PO-45001802', received: '14 Dec 2026, 10:02', enteredBy: 'EDI (e-invoice IRN)',
+    type: 'HIGH', sev: 'high', flag: 'High-Value Payment (> ₹10,00,000)', owner: 'controller', rule: 'R-02 · Above ₹10,00,000 needs Controller',
+    why: 'The 3-way match passed. The value is above the Controller sign-off threshold, and the invoice states shorter payment terms than the PO.',
+    leftLabel: 'Invoice', rightLabel: 'PO / GRN / master',
+    fields: [
+      { f: 'Amount', a: '₹14,62,000', b: '₹14,62,000 (PO)', ok: true },
+      { f: 'Vendor bank', a: 'Axis ••6620', b: 'Axis ••6620', ok: true },
+      { f: 'Goods receipt', a: 'Qty 200', b: 'GRN-77790, GRN-77802', ok: true },
+      { f: 'Payment terms', a: 'Net 30', b: 'Net 45', ok: false } ],
+    lines: [ { n: 10, d: 'Hydraulic actuator seal kits', pq: 200, iq: 200, pr: 5110, ir: 5110 },
+             { n: 20, d: 'Calibration and test certificates', pq: 200, iq: 200, pr: 2200, ir: 2200 } ] },
+  { id: 'VS-24518', who: 'Karthik S.', vendor: 'Vasudha Chemicals', vendorId: 'V-10477', amount: 27150, po: 'PO-45001911', received: '12 Dec 2026, 16:10', enteredBy: 'Email intake (OCR)',
+    type: 'OCR', sev: 'medium', flag: 'OCR vs. AI GSTIN Mismatch', owner: 'clerk', rule: 'R-11 · Two independent readings must agree',
+    why: 'The two readers disagree on the last character of the supplier GSTIN. Only one of the two readings exists in the vendor master.',
+    leftLabel: 'OCR reading', rightLabel: 'AI field reading',
+    fields: [
+      { f: 'Supplier GSTIN', a: '29ABCFV2231M1Z3', b: '29ABCFV2231M1Z8', ok: false },
+      { f: 'In vendor master?', a: 'No', b: 'Yes (V-10477)', ok: false },
+      { f: 'Invoice total', a: '₹27,150', b: '₹27,150', ok: true },
+      { f: 'Invoice date', a: '09 Dec 2026', b: '09 Dec 2026', ok: true } ],
+    lines: [ { n: 10, d: 'Isopropyl alcohol 99%, 35 L drum', pq: 5, iq: 5, pr: 5430, ir: 5430 } ] },
+  { id: 'MST-1189', who: 'Arjun Mehta', vendor: 'Malabar Spice Traders', vendorId: 'V-10733', amount: 38600, po: 'PO-45001894', received: '14 Dec 2026, 08:57', enteredBy: 'Email intake (OCR)',
+    type: 'BANK', sev: 'high', flag: 'Bank Details Differ from Vendor Master', owner: 'lead', rule: 'R-03 · Remit-to bank must equal vendor master',
+    why: 'The invoice email carries a letter asking for payment to a new account. The vendor master still holds the old account, and no change request came through the vendor portal.',
+    leftLabel: 'On invoice', rightLabel: 'Vendor master',
+    fields: [
+      { f: 'IFSC', a: 'FDRL0001102', b: 'SBIN0070151', ok: false },
+      { f: 'Account no.', a: '•••• •••• 5527', b: '•••• •••• 0716', ok: false },
+      { f: 'Beneficiary', a: 'Malabar Spice Traders', b: 'Malabar Spice Traders', ok: true },
+      { f: 'Change request', a: 'PDF letter in email', b: 'None via vendor portal', ok: false } ],
+    lines: [ { n: 10, d: 'Canteen supplies: spices and dry goods, December', pq: 1, iq: 1, pr: 38600, ir: 38600 } ] },
+  { id: 'INV-23-24-115', who: 'Priya Raman', vendor: 'Ranjit Electricals', vendorId: 'V-10552', amount: 62300, po: 'PO-45001740', received: '11 Dec 2026, 12:40', enteredBy: 'Vendor portal upload',
+    type: 'DUP', sev: 'medium', flag: 'Fuzzy Duplicate: INV/23-24/115 vs INV-23-24-115', owner: 'clerk', rule: 'R-07 · Fuzzy duplicate (number + vendor + amount)',
+    why: 'The two bill numbers differ only in their separators. Same vendor and amount; the earlier bill is scheduled in the 18 Dec payment run.',
+    leftLabel: 'This bill', rightLabel: 'Earlier bill',
+    fields: [
+      { f: 'Bill number', a: 'INV-23-24-115', b: 'INV/23-24/115', ok: false },
+      { f: 'Normalised number', a: 'INV2324115', b: 'INV2324115', ok: true, tag: 'Same' },
+      { f: 'Amount', a: '₹62,300', b: '₹62,300', ok: true, tag: 'Same' },
+      { f: 'Bill date', a: '05 Dec 2026', b: '03 Dec 2026', ok: false, warn: true },
+      { f: 'Earlier bill status', a: '—', b: 'Scheduled, run of 18 Dec', ok: true, tag: 'Info', neutral: true } ],
+    lines: [ { n: 10, d: 'LT panel servicing, Plant 1', pq: 1, iq: 1, pr: 48500, ir: 48500 },
+             { n: 20, d: 'Replacement MCCB, 100 A', pq: 3, iq: 3, pr: 4600, ir: 4600 } ] }
+];
+
+var ESCALATED = [
+  { id: 'SVT/2026/0388', vendor: 'Sree Vinayaka Tools', vendorId: 'V-10811', amount: 56880, po: 'PO-45001884', received: '15 Dec 2026, 10:12', enteredBy: 'Email intake (OCR)',
+    type: 'QTY', sev: 'medium', flag: 'Invoice quantity above goods receipt', owner: 'clerk', who: 'Karthik S.', rule: 'R-08 · Invoiced qty at or below received qty',
+    why: 'The invoice bills 200 units, but the goods receipt covers 180. The vendor says the other 20 went to Plant 2 stores, where no goods receipt has been posted.',
+    leftLabel: 'Invoice', rightLabel: 'PO / goods receipt',
+    fields: [
+      { f: 'Quantity', a: '200 units', b: '180 received (GRN-77861)', ok: false },
+      { f: 'Delivery location', a: 'Plant 1 and Plant 2', b: 'Plant 1 only', ok: false, warn: true },
+      { f: 'Line rates', a: 'As per PO', b: 'As per PO', ok: true },
+      { f: 'Vendor bank', a: 'Canara ••2719', b: 'Canara ••2719', ok: true } ],
+    lines: [ { n: 10, d: 'Carbide end mills, 10 mm', pq: 120, iq: 120, pr: 312, ir: 312 },
+             { n: 20, d: 'HSS drill bits, 8 mm (box of 10)', pq: 80, iq: 80, pr: 243, ir: 243 } ],
+    esc: { by: 'Karthik S.', at: '16 Dec 2026, 11:40', note: 'The goods receipt shows 180 of 200 units. The vendor says the other 20 went to Plant 2 stores, but nothing is posted there. I cannot confirm the second delivery from the documents, so I need a manager to check with Plant 2 before this is paid.' } },
+  { id: 'TPL-INV-7712', vendor: 'Trident Polymers Ltd', vendorId: 'V-10295', amount: 264000, po: 'PO-45001869', received: '15 Dec 2026, 15:05', enteredBy: 'EDI (e-invoice IRN)',
+    type: 'NAME', sev: 'high', flag: 'Vendor legal name and GSTIN differ from master', owner: 'lead', who: 'Deepa Menon', rule: 'R-05 · Supplier GSTIN must match vendor master',
+    why: 'The invoice is issued by Trident Polymers Ltd under a new GSTIN. The vendor master still holds Trident Plastics Pvt Ltd. The bank account has not changed.',
+    leftLabel: 'On invoice', rightLabel: 'Vendor master',
+    fields: [
+      { f: 'Legal name', a: 'Trident Polymers Ltd', b: 'Trident Plastics Pvt Ltd', ok: false },
+      { f: 'GSTIN', a: '24AAGCT7781Q1Z2', b: '24AAFCT5520M1Z9', ok: false },
+      { f: 'Bank account', a: 'HDFC ••5512', b: 'HDFC ••5512', ok: true },
+      { f: 'PO reference', a: 'PO-45001869', b: 'PO-45001869', ok: true } ],
+    lines: [ { n: 10, d: 'PP granules, injection grade (kg)', pq: 1500, iq: 1500, pr: 132, ir: 132 },
+             { n: 20, d: 'Black masterbatch (kg)', pq: 200, iq: 200, pr: 330, ir: 330 } ],
+    esc: { by: 'Deepa Menon', at: '16 Dec 2026, 14:25', note: 'The vendor says Trident Plastics merged into Trident Polymers on 01 Dec. The bank is unchanged, but the legal name and GSTIN are new. Our policy does not cover mergers, so I could not decide whether to update the master first or pay against the old record.' } },
+  { id: 'GEN/26/1140', vendor: 'Ghatge Engineering Works', vendorId: 'V-10058', amount: 1180000, po: 'PO-45001897', received: '16 Dec 2026, 09:18', enteredBy: 'Vendor portal upload',
+    type: 'ADV', sev: 'high', flag: 'Full advance requested, PO allows 30%', owner: 'controller', who: 'Vikram Rao', rule: 'R-02 · Above ₹10,00,000 needs Controller',
+    why: 'This proforma bill asks for 100% payment before dispatch. The PO terms allow a 30% advance (₹3,54,000), with the balance after goods receipt.',
+    leftLabel: 'Bill', rightLabel: 'PO terms',
+    fields: [
+      { f: 'Amount due now', a: '₹11,80,000 (100%)', b: '₹3,54,000 (30% advance)', ok: false },
+      { f: 'Goods receipt', a: 'None yet', b: 'Required before balance', ok: false, warn: true },
+      { f: 'Vendor bank', a: 'BOI ••8840', b: 'BOI ••8840', ok: true },
+      { f: 'Vendor history', a: 'Supplier since 2014', b: 'No disputes on file', ok: true, tag: 'Info', neutral: true } ],
+    lines: [ { n: 10, d: 'Hydraulic press frame, fabricated', pq: 1, iq: 1, pr: 880000, ir: 880000 },
+             { n: 20, d: 'Erection and commissioning', pq: 1, iq: 1, pr: 300000, ir: 300000 } ],
+    esc: { by: 'Vikram Rao', at: '16 Dec 2026, 17:02', note: 'The plant head emailed in support of paying the full amount to hold the dispatch slot. It is outside our approval matrix, and I do not want to set a precedent without manager sign-off.' } },
+  { id: 'NHS-5521', vendor: 'Nandi Hardware Stores', vendorId: 'V-10619', amount: 14350, po: 'PO-45001879', received: '16 Dec 2026, 12:30', enteredBy: 'Email intake (OCR)',
+    type: 'DATE', sev: 'medium', flag: 'Two copies with different invoice dates', owner: 'clerk', who: 'Priya Raman', rule: 'R-12 · Invoice date inside PO validity',
+    why: 'Both readers failed on the first scan. The clearer copy the vendor re-sent shows 02 Dec 2026, while the first copy appears to show 28 Nov 2026, before the PO was raised.',
+    leftLabel: 'First copy', rightLabel: 'Re-sent copy',
+    fields: [
+      { f: 'Invoice date', a: '28 Nov 2026 (partly unreadable)', b: '02 Dec 2026', ok: false },
+      { f: 'PO date', a: '30 Nov 2026', b: '30 Nov 2026', ok: true },
+      { f: 'Invoice total', a: '₹14,350', b: '₹14,350', ok: true },
+      { f: 'Invoice number', a: 'NHS-5521', b: 'NHS-5521', ok: true } ],
+    lines: [ { n: 10, d: 'Brass padlocks, 50 mm', pq: 25, iq: 25, pr: 390, ir: 390 },
+             { n: 20, d: 'Heavy-duty hinges (pair)', pq: 20, iq: 20, pr: 230, ir: 230 } ],
+    esc: { by: 'Priya Raman', at: '17 Dec 2026, 10:05', note: 'I cannot tell which copy is the real bill. If the first date is right, the invoice predates the PO. The vendor says the first scan was a draft. Please verify before either copy is approved.' } }
+];
+var ALL_BY = {};
+INVOICES.concat(ESCALATED).forEach(function (i) { ALL_BY[i.id] = i; });
+
+// Invoices already decided before this period; they appear in the audit log and open read-only from there.
+var HISTORY = [
+  { id: 'INV-2026-0871', hist: 'Approved', who: 'Arjun Mehta', vendor: 'Deccan Corrugators Pvt Ltd', vendorId: 'V-10408', amount: 226400, po: 'PO-45001720', received: '11 Dec 2026, 15:10', enteredBy: 'Vendor portal upload',
+    type: 'LIMIT', sev: 'medium', flag: 'Above Auto-Approve Limit (₹2,00,000)', owner: 'lead', rule: 'R-09 · Bills above ₹2,00,000 need a Finance Lead',
+    why: 'Every match passed, but the amount is above the ₹2,00,000 auto-approve limit, so a Finance Lead had to release it.',
+    leftLabel: 'On invoice', rightLabel: 'PO and goods receipt',
+    fields: [
+      { f: 'Amount', a: '₹2,26,400', b: '₹2,26,400', ok: true },
+      { f: 'PO number', a: 'PO-45001720', b: 'PO-45001720', ok: true },
+      { f: 'Goods receipt', a: 'GRN-77655', b: 'GRN-77655 · 1,200 units', ok: true },
+      { f: 'Remit-to bank', a: 'Axis Bank ••6620', b: 'Axis Bank ••6620', ok: true },
+      { f: 'Approval limit', a: '₹2,26,400', b: 'Auto limit ₹2,00,000', ok: false, warn: true, tag: 'Above limit' } ],
+    lines: [ { n: 10, d: '5-ply corrugated cartons, 600 × 400 mm', pq: 1200, iq: 1200, pr: 152, ir: 152 },
+             { n: 20, d: 'Partition inserts', pq: 1200, iq: 1200, pr: 6, ir: 6 },
+             { n: 30, d: 'GST @ 18%', pq: 1, iq: 1, pr: 34128, ir: 34128 } ] },
+  { id: '77120', hist: 'Rejected', who: 'Priya Raman', vendor: 'Malabar Hardware Traders', vendorId: 'V-10552', amount: 9860, po: 'PO-45001688', received: '13 Dec 2026, 12:40', enteredBy: 'Email intake (OCR)',
+    type: 'DUP', sev: 'medium', flag: 'Fuzzy Duplicate: INV-77120 vs 77120', owner: 'clerk', rule: 'R-07 · Fuzzy duplicate (number + vendor + amount)',
+    why: 'With the prefix removed, this bill number equals INV-77120 from the same vendor, for the same amount. INV-77120 was paid on 05 Dec 2026.',
+    leftLabel: 'This bill (77120)', rightLabel: 'Earlier bill (INV-77120)',
+    fields: [
+      { f: 'Bill number', a: '77120', b: 'INV-77120', ok: false },
+      { f: 'Normalised number', a: '77120', b: '77120', ok: true, tag: 'Same' },
+      { f: 'Amount', a: '₹9,860', b: '₹9,860', ok: true, tag: 'Same' },
+      { f: 'Payment status', a: 'Unpaid', b: 'Paid 05 Dec 2026', ok: false } ],
+    lines: [ { n: 10, d: 'MS hinges, 4 inch (pack of 20)', pq: 10, iq: 10, pr: 640, ir: 640 },
+             { n: 20, d: 'Tower bolts, 6 inch', pq: 40, iq: 40, pr: 86.5, ir: 86.5 } ] },
+  { id: 'AC/0533', hist: 'Approved', who: 'Karthik S.', vendor: 'Annapurna Canteen Services', vendorId: 'V-10611', amount: 42600, po: 'PO-45001840', received: '14 Dec 2026, 09:12', enteredBy: 'Email intake (OCR)',
+    type: 'OCR', sev: 'medium', flag: 'OCR vs. AI Date Mismatch', owner: 'clerk', rule: 'R-11 · Two independent readings must agree',
+    why: 'Template OCR read the invoice date as 17 Dec 2026, a future date. The AI field reader returned 12 Dec 2026.',
+    leftLabel: 'OCR reading', rightLabel: 'AI field reading',
+    fields: [
+      { f: 'Invoice date', a: '17 Dec 2026', b: '12 Dec 2026', ok: false },
+      { f: 'Invoice total', a: '₹42,600', b: '₹42,600', ok: true },
+      { f: 'GSTIN', a: '33AACFA2210M1Z4', b: '33AACFA2210M1Z4', ok: true } ],
+    lines: [ { n: 10, d: 'Staff meals, 1–10 Dec (per plate)', pq: 1200, iq: 1200, pr: 32, ir: 32 },
+             { n: 20, d: 'Tea and snacks service', pq: 1, iq: 1, pr: 4200, ir: 4200 } ] },
+  { id: 'RS/2026/077', hist: 'Rejected', who: 'Kavitha Iyer', vendor: 'Ratna Structurals', vendorId: 'V-10719', amount: 318000, po: 'WO-2244', received: '15 Dec 2026, 11:30', enteredBy: 'Vendor portal upload',
+    type: 'SPLIT', sev: 'high', flag: 'Threshold Splitting Alert', owner: 'controller', rule: 'R-14 · Same vendor, bills split to stay under a limit',
+    why: 'Two bills from the same vendor for the same work order arrived within a day, each just under the ₹1,60,000 approval tier.',
+    leftLabel: 'This bill', rightLabel: 'Companion bill (RS/2026/076)',
+    fields: [
+      { f: 'Work order', a: 'WO-2244', b: 'WO-2244', ok: false, tag: 'Same job' },
+      { f: 'Amount', a: '₹1,59,000', b: '₹1,59,000', ok: false, tag: 'Just under tier' },
+      { f: 'Bill date', a: '15 Dec 2026', b: '14 Dec 2026', ok: true },
+      { f: 'Combined value', a: '₹3,18,000', b: 'Tier limit ₹1,60,000', ok: false } ],
+    lines: [ { n: 10, d: 'Structural steel fabrication, shed bay A', pq: 1, iq: 1, pr: 159000, ir: 159000 },
+             { n: 20, d: 'Structural steel fabrication, shed bay B', pq: 1, iq: 1, pr: 159000, ir: 159000 } ] }
+];
+HISTORY.forEach(function (i) { ALL_BY[i.id] = i; });
+
+var AUTO = [
+  { id: 'INV-77341', team: 'controller', who: 'Kavitha Iyer', vendor: 'Sri Lakshmi Fasteners', vid: 'V-10301', bank: 'HDFC ••4410', po: 'PO-45001851', grn: 'GRN-77831', amount: 12480, paid: '13 Dec 2026', lines: [ { d: 'Hex bolts M12×50, zinc plated', q: 2080, r: 6 } ] },
+  { id: 'TT/2026/889', team: 'lead', who: 'Arjun Mehta', vendor: 'Tirupur Textiles', vid: 'V-10318', bank: 'Indian Bank ••2281', po: 'PO-45001860', grn: 'GRN-77840', amount: 8250, paid: '13 Dec 2026', lines: [ { d: 'Cotton waste wiping rags (kg)', q: 550, r: 15 } ] },
+  { id: 'INV-55102', team: 'lead', who: 'Deepa Menon', vendor: 'Konkan Cold Chain', vid: 'V-10522', bank: 'Kotak ••7730', po: 'PO-45001777', grn: 'SES-30117', svc: true, amount: 64900, paid: '13 Dec 2026', lines: [ { d: 'Reefer storage, pallet-weeks', q: 220, r: 295 } ] },
+  { id: 'AE-10293', team: 'controller', who: 'Vikram Rao', vendor: 'Aravalli Electricals', vid: 'V-10199', bank: 'ICICI ••5506', po: 'PO-45001812', grn: 'GRN-77804', amount: 118600, paid: '13 Dec 2026', lines: [ { d: 'LED high-bay luminaire, 150 W', q: 40, r: 2400 }, { d: 'Mounting kit for high-bay', q: 40, r: 565 } ] },
+  { id: 'INV-4410', team: 'lead', who: 'Arjun Mehta', vendor: 'Godavari Lubricants', vid: 'V-10264', bank: 'SBI ••9014', po: 'PO-45001829', grn: 'GRN-77846', amount: 23760, paid: '14 Dec 2026', lines: [ { d: 'Hydraulic oil ISO VG 68, 210 L drum', q: 2, r: 11880 } ] },
+  { id: 'HP/1123', team: 'controller', who: 'Kavitha Iyer', vendor: 'Himalaya Pumps & Valves', vid: 'V-10143', bank: 'Axis ••3127', po: 'PO-45001790', grn: 'GRN-77799', amount: 146000, paid: '14 Dec 2026', lines: [ { d: 'Centrifugal pump, 7.5 kW', q: 2, r: 61500 }, { d: 'Gate valve DN100', q: 10, r: 2300 } ] },
+  { id: 'INV-90876', team: 'lead', who: 'Deepa Menon', vendor: 'Sahyog Couriers', vid: 'V-10688', bank: 'Canara ••6642', po: 'PO-45001700', grn: 'SES-30121', svc: true, amount: 6840, paid: '14 Dec 2026', lines: [ { d: 'Courier consignments, December week 2', q: 57, r: 120 } ] },
+  { id: 'BW-2026-301', team: 'lead', who: 'Arjun Mehta', vendor: 'Bharat Weighing Systems', vid: 'V-10457', bank: 'HDFC ••0398', po: 'PO-45001845', grn: 'GRN-77821', amount: 31500, paid: '14 Dec 2026', lines: [ { d: 'Platform scale, 300 kg', q: 3, r: 10500 } ] },
+  { id: 'INV-3318', team: 'controller', who: 'Vikram Rao', vendor: 'Nalanda Safety Gear', vid: 'V-10590', bank: 'Bank of Baroda ••1175', po: 'PO-45001866', grn: 'GRN-77850', amount: 44120, paid: '14 Dec 2026', lines: [ { d: 'Safety shoes, steel toe', q: 40, r: 860 }, { d: 'Hard hats, ISI marked', q: 60, r: 162 } ] },
+  { id: 'CS/7781', team: 'lead', who: 'Deepa Menon', vendor: 'Chola Stationers', vid: 'V-10231', bank: 'IOB ••4420', po: 'PO-45001871', grn: 'GRN-77855', amount: 3960, paid: '15 Dec 2026', lines: [ { d: 'Register books, 200 pages', q: 30, r: 132 } ] },
+  { id: 'INV-66012', team: 'controller', who: 'Kavitha Iyer', vendor: 'Indus Water Treatment', vid: 'V-10377', bank: 'Yes Bank ••8851', po: 'PO-45001735', grn: 'SES-30098', svc: true, amount: 92300, paid: '15 Dec 2026', lines: [ { d: 'ETP operation and maintenance, November', q: 1, r: 92300 } ] },
+  { id: 'KF-5540', team: 'controller', who: 'Vikram Rao', vendor: 'Kalinga Forgings', vid: 'V-10162', bank: 'SBI ••5573', po: 'PO-45001803', grn: 'GRN-77826', amount: 174250, paid: '15 Dec 2026', lines: [ { d: 'Forged flanges 4 in, class 150', q: 850, r: 205 } ] }
+];
+var AUTO_BY = {};
+AUTO.forEach(function (a) { AUTO_BY[a.id] = a; });
+
+var SEED_AUDIT = [
+  { at: '12 Dec 2026, 11:06:41 IST', invoice: 'INV-2026-0871', amount: 226400, flag: 'Above Auto-Approve Limit (₹2,00,000)', sev: 'medium', action: 'Approved', role: 'Finance Lead', name: 'Arjun Mehta', team: 'lead',
+    reason: 'Matched to PO-45001720 and GRN-77655; inside the Q3 packaging budget line.', cbid: 'CB-261212-006' },
+  { at: '13 Dec 2026, 15:22:09 IST', invoice: '77120', amount: 9860, flag: 'Fuzzy Duplicate: INV-77120 vs 77120', sev: 'medium', action: 'Rejected', role: 'AP Clerk', name: 'Priya Raman', team: 'clerk',
+    reason: 'Duplicate of INV-77120, paid 05 Dec. Vendor asked to cancel the re-sent copy.', cbid: '—' },
+  { at: '14 Dec 2026, 10:48:30 IST', invoice: 'INV-77341', amount: 12480, flag: 'Touchless (all rules passed)', sev: 'auto', action: 'Spot-Checked', role: 'Controller', name: 'Kavitha Iyer', team: 'controller',
+    reason: 'Weekly spot-check: PO, delivery receipt and bank details re-checked by hand.', cbid: '—' },
+  { at: '14 Dec 2026, 10:53:12 IST', invoice: 'HP/1123', amount: 146000, flag: 'Touchless (all rules passed)', sev: 'auto', action: 'Spot-Checked', role: 'Controller', name: 'Kavitha Iyer', team: 'controller',
+    reason: 'Weekly spot-check: PO, delivery receipt and bank details re-checked by hand.', cbid: '—' },
+  { at: '15 Dec 2026, 12:14:05 IST', invoice: 'AC/0533', amount: 42600, flag: 'OCR vs. AI Date Mismatch', sev: 'medium', action: 'Approved', role: 'AP Clerk', name: 'Karthik S.', team: 'clerk',
+    reason: 'Scanned image shows 12 Dec 2026, matching the AI reading. OCR misread the 2 as a 7.', cbid: '—' },
+  { at: '15 Dec 2026, 16:40:51 IST', invoice: 'RS/2026/077', amount: 318000, flag: 'Threshold Splitting Alert', sev: 'high', action: 'Rejected', role: 'Controller', name: 'Kavitha Iyer', team: 'controller',
+    reason: 'One job split into two bills to stay under the limit. Vendor asked to re-bill as a single invoice against the PO.', cbid: '—' },
+  { at: '16 Dec 2026, 11:40:00 IST', invoice: 'SVT/2026/0388', amount: 56880, flag: 'Invoice quantity above goods receipt', sev: 'medium', action: 'Escalated', role: 'AP Clerk', name: 'Karthik S.', team: 'clerk',
+    reason: 'Request Manager Verification: second delivery to Plant 2 cannot be confirmed from the documents.', cbid: '—' },
+  { at: '16 Dec 2026, 14:25:00 IST', invoice: 'TPL-INV-7712', amount: 264000, flag: 'Vendor legal name and GSTIN differ from master', sev: 'high', action: 'Escalated', role: 'Finance Lead', name: 'Deepa Menon', team: 'lead',
+    reason: 'Request Manager Verification: vendor merger is not covered by policy.', cbid: '—' },
+  { at: '16 Dec 2026, 17:02:00 IST', invoice: 'GEN/26/1140', amount: 1180000, flag: 'Full advance requested, PO allows 30%', sev: 'high', action: 'Escalated', role: 'Controller', name: 'Vikram Rao', team: 'controller',
+    reason: 'Request Manager Verification: full advance is outside the approval matrix.', cbid: '—' },
+  { at: '17 Dec 2026, 10:05:00 IST', invoice: 'NHS-5521', amount: 14350, flag: 'Two copies with different invoice dates', sev: 'medium', action: 'Escalated', role: 'AP Clerk', name: 'Priya Raman', team: 'clerk',
+    reason: 'Request Manager Verification: cannot tell which copy of the bill is genuine.', cbid: '—' }
+];
+
+var REJECT_REASONS = [
+  'Duplicate of a bill already paid or scheduled',
+  'Bank change not confirmed by the vendor',
+  'Amount does not match PO or goods receipt',
+  'Bills split to stay under the approval limit',
+  'Vendor not approved for this spend'
+];
+var HOLD_REASONS = [
+  'Awaiting vendor call-back on bank details',
+  'Checking for a possible duplicate',
+  'Waiting for goods receipt from stores',
+  'Internal audit review requested'
+];
+
+var STATUS_VIEW = {
+  'Pending': 'pill p-yellow', 'On Hold': 'pill p-orange', 'Approved': 'pill p-green', 'Rejected': 'pill p-red', 'Reversed': 'pill p-red'
+};
+var STATUS_LABEL = { 'Pending': 'Pending review' };
+function apSt(st) { return STATUS_LABEL[st] || st; }
+var OPEN = { 'Pending': 1, 'On Hold': 1, 'Reversed': 1 };
+var ACTION_VIEW = {
+  'Approved': { cls: 'pill p-green', label: 'Approved', lock: 'Released to ERP' },
+  'Rejected': { cls: 'pill p-red', label: 'Rejected', lock: 'Payment held · vendor notified' },
+  'On Hold': { cls: 'pill p-orange', label: 'On Hold', lock: 'Payment paused for investigation' },
+  'Escalated': { cls: 'pill p-info', label: 'Escalated', lock: 'Sent to Finance Ops Manager' },
+  'Reversed': { cls: 'pill p-red', label: 'Reversed by Manager', lock: 'Original entry kept' },
+  'Spot-Checked': { cls: 'pill p-green', label: 'Verified', lock: 'Spot-check locked' }
+};
+
+function apFmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+function apNum(n) { return Number(n).toLocaleString('en-IN'); }
+function apHash(s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+function apSeal(prev, e) {
+  return apHash([prev, e.seq, e.at, e.invoice, e.flag, e.action, e.role, e.name, e.team, e.reason, e.cbid, e.revOf || ''].join('|'));
+}
+function apAppend(list, e) {
+  var prev = list.length ? list[list.length - 1].hash : '00000000';
+  var x = Object.assign({}, e, { seq: list.length + 1, prev: prev });
+  x.hash = apSeal(prev, x);
+  return list.concat([x]);
+}
+function apChain(entries) { var out = []; entries.forEach(function (e) { out = apAppend(out, e); }); return out; }
+function apVerify(list) {
+  var prev = '00000000';
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    if (e.prev !== prev || e.hash !== apSeal(prev, e) || e.seq !== i + 1) return false;
+    prev = e.hash;
+  }
+  return true;
+}
+function apRec(seq) { return 'AR-' + ('0000' + seq).slice(-4); }
+function apNow() {
+  var d = new Date();
+  try {
+    return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) + ' IST';
+  } catch (err) { return d.toISOString(); }
+}
+function apFriction(inv) { return inv.type === 'BANK' || inv.amount > 50000; }
+var MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+function apDay(str) { return String(str || '').split(',')[0].trim(); }
+function apTime(str) { return String(str || '').split(',').slice(1).join(',').trim(); }
+function apDayNum(day) {
+  var p = day.split(' ');
+  return (Number(p[2]) || 0) * 10000 + ((MONTHS[p[1]] || 0) + 1) * 100 + (Number(p[0]) || 0);
+}
+function apDateOpts(days) {
+  var seen = {}, list = [];
+  days.forEach(function (d) { if (d && !seen[d]) { seen[d] = 1; list.push(d); } });
+  list.sort(function (a, b) { return apDayNum(b) - apDayNum(a); });
+  return [{ v: 'all', label: 'All dates' }].concat(list.map(function (d) { return { v: d, label: d }; }));
+}
+var RISK_OPTS = [{ v: 'all', label: 'All risk levels' }, { v: 'high', label: 'High' }, { v: 'medium', label: 'Medium' }];
+var RISK_OPTS_AUDIT = RISK_OPTS.concat([{ v: 'low', label: 'None (Routine)' }]);
+var RISK_VIEW = { high: { label: 'High', cls: 'pill p-red' }, medium: { label: 'Medium', cls: 'pill p-amber' } };
+var CASE_STATUS = [{ v: 'open', label: 'Open items' }, { v: 'Pending', label: 'Pending' }, { v: 'On Hold', label: 'On Hold' },
+  { v: 'Reversed', label: 'Reversed' }, { v: 'Approved', label: 'Approved' }, { v: 'Rejected', label: 'Rejected' }, { v: 'all', label: 'All statuses' }];
+var STATUS_OPTS = {
+  queue: CASE_STATUS, esc: CASE_STATUS,
+  auto: [{ v: 'all', label: 'All' }, { v: 'pending', label: 'Pending Spot-Check' }, { v: 'verified', label: 'Verified' }],
+  audit: [{ v: 'all', label: 'All actions' }, { v: 'Approved', label: 'Approved' }, { v: 'Rejected', label: 'Rejected' }, { v: 'On Hold', label: 'On Hold' },
+    { v: 'Escalated', label: 'Escalated' }, { v: 'Reversed', label: 'Reversed by Manager' }, { v: 'Spot-Checked', label: 'Verified (spot-checks)' }]
+};
+var F_DEFAULT = {
+  queue: { q: '', status: 'open', date: 'all', risk: 'all', page: 1 },
+  esc: { q: '', status: 'open', date: 'all', risk: 'all', page: 1 },
+  auto: { q: '', status: 'all', date: 'all', risk: 'all', page: 1 },
+  audit: { q: '', status: 'all', date: 'all', risk: 'all', page: 1 }
+};
+function apFresh() { var f = {}; TAB_ORDER.forEach(function (k) { f[k] = Object.assign({}, F_DEFAULT[k]); }); return f; }
+function apCsv(rows) {
+  return rows.map(function (r) {
+    return r.map(function (c) { var s = String(c == null ? '' : c); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',');
+  }).join('\r\n');
+}
+function apRuleEvidence(a, id) {
+  switch (id) {
+    case 'R-01': return apFmt(a.amount) + ' ≤ ₹2,00,000';
+    case 'R-02': return 'Below ₹10,00,000';
+    case 'R-03': return a.bank + ' matches master';
+    case 'R-04': return a.vid + ' active';
+    case 'R-05': return 'Matches ' + a.vid;
+    case 'R-06': return a.po + ' open';
+    case 'R-07': return 'No match in 24 months';
+    case 'R-08': return a.grn + (a.svc ? ' service entry agrees' : ' quantities agree');
+    case 'R-09': return 'All lines at PO rate';
+    case 'R-10': return 'Totals reconcile';
+    case 'R-11': return 'Both readings agree';
+    case 'R-12': return 'Inside PO validity';
+    case 'R-13': return 'Different users';
+    default: return 'No related bills';
+  }
+}
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = this.fresh();
+  }
+
+  fresh() {
+    return {
+      signedIn: true, team: 'all', tab: 'queue',
+      decided: {}, audit: apChain(SEED_AUDIT),
+      spot: { 'INV-77341': { by: 'Kavitha Iyer' }, 'HP/1123': { by: 'Kavitha Iyer' } },
+      openId: null, autoId: null, auditSeq: null, modal: null, reason: '', cbid: '', attest: false,
+      revSeq: null, revReason: '', revAttest: false,
+      f: apFresh(), size: 10, menuOpen: false, verifyId: null, toast: ''
+    };
+  }
+
+  componentDidMount() {
+    try {
+      var raw = window.localStorage.getItem(AP_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && Array.isArray(s.audit) && apVerify(s.audit)) {
+          this.setState({ signedIn: s.signedIn !== false, decided: s.decided || {}, audit: s.audit, spot: s.spot || {} });
+        }
+      }
+    } catch (err) {}
+  }
+
+  componentWillUnmount() { clearTimeout(this.toastTimer); }
+
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 3800);
+  }
+
+  commit(patch, toast) {
+    var next = Object.assign({}, this.state, patch);
+    this.setState(patch);
+    try {
+      window.localStorage.setItem(AP_KEY, JSON.stringify({ signedIn: next.signedIn, decided: next.decided, audit: next.audit, spot: next.spot }));
+    } catch (err) {}
+    if (toast) this.flash(toast);
+  }
+
+  setF(tab, patch) {
+    var next = Object.assign({}, this.state.f[tab], patch);
+    if (!('page' in patch)) next.page = 1;
+    var f = Object.assign({}, this.state.f);
+    f[tab] = next;
+    this.setState({ f: f });
+  }
+
+  paginate(list, tab) {
+    var s = this.state, self = this, size = s.size, total = list.length;
+    var pages = Math.max(1, Math.ceil(total / size));
+    var cur = Math.min(Math.max(1, s.f[tab].page), pages);
+    var start = (cur - 1) * size, slice = list.slice(start, start + size);
+    var nums = [];
+    for (var i = 1; i <= pages; i++) nums.push(i);
+    return { rows: slice, pg: {
+      show: total > 0, size: String(size),
+      summary: total ? 'Showing ' + (start + 1) + '–' + (start + slice.length) + ' of ' + total : 'No records',
+      atFirst: cur <= 1, atLast: cur >= pages,
+      prev: function () { if (cur > 1) self.setF(tab, { page: cur - 1 }); },
+      next: function () { if (cur < pages) self.setF(tab, { page: cur + 1 }); },
+      onSize: function (e) {
+        var f = Object.assign({}, self.state.f);
+        TAB_ORDER.forEach(function (k) { f[k] = Object.assign({}, f[k], { page: 1 }); });
+        self.setState({ size: Number(e.target.value) || 10, f: f });
+      },
+      pages: nums.map(function (n) { return { n: n, current: n === cur ? 'page' : 'false', cls: n === cur ? 'pg pg-on' : 'pg', pick: function () { self.setF(tab, { page: n }); } }; })
+    } };
+  }
+
+  status(id) { var d = this.state.decided[id]; return d ? d.action : (ALL_BY[id] && ALL_BY[id].hist) || 'Pending'; }
+
+  openDecision(kind) {
+    var s = this.state, inv = ALL_BY[s.openId];
+    if (!inv || !OPEN[this.status(inv.id)]) return;
+    if (kind === 'hold' && this.status(inv.id) === 'On Hold') return;
+    this.setState({ modal: { kind: kind, friction: kind === 'approve' && apFriction(inv) }, reason: '', cbid: '', attest: false });
+  }
+
+  isValid() {
+    var s = this.state, m = s.modal;
+    if (!m) return false;
+    if (m.kind === 'reject' || m.kind === 'hold') return s.reason.trim().length >= 10;
+    if (!m.friction) return true;
+    return s.reason.trim().length >= 20 && CB_RE.test(s.cbid.trim()) && s.attest;
+  }
+
+  confirm() {
+    var s = this.state, inv = ALL_BY[s.openId], m = s.modal;
+    if (!inv || !m || !OPEN[this.status(inv.id)] || !this.isValid()) return;
+    var action = m.kind === 'approve' ? 'Approved' : (m.kind === 'hold' ? 'On Hold' : 'Rejected');
+    var entry = {
+      at: apNow(), invoice: inv.id, amount: inv.amount, flag: inv.flag, sev: inv.sev, action: action,
+      role: MANAGER.title, name: MANAGER.name, team: inv.owner,
+      reason: s.reason.trim() || 'No note (single-step approval).',
+      cbid: m.friction ? s.cbid.trim().toUpperCase() : '—'
+    };
+    var audit = apAppend(s.audit, entry);
+    var decided = Object.assign({}, s.decided);
+    decided[inv.id] = { action: action, at: entry.at, by: MANAGER.name, reason: entry.reason };
+    var msg = action === 'Approved' ? inv.id + ' approved and released to ERP. Status locked.'
+      : (action === 'On Hold' ? inv.id + ' placed on hold. Payment paused.' : inv.id + ' rejected. Vendor notified.');
+    this.commit({ audit: audit, decided: decided, openId: null, modal: null, reason: '', cbid: '', attest: false }, msg);
+  }
+
+  revEntry() { var s = this.state; return s.revSeq ? s.audit[s.revSeq - 1] : null; }
+
+  reverse() {
+    var s = this.state, e = this.revEntry();
+    if (!e || s.revReason.trim().length < 30 || !s.revAttest) return;
+    var entry = {
+      at: apNow(), invoice: e.invoice, amount: e.amount, flag: e.flag, sev: e.sev, action: 'Reversed',
+      role: MANAGER.title, name: MANAGER.name, team: e.team, reason: s.revReason.trim(), cbid: '—', revOf: e.seq
+    };
+    var audit = apAppend(s.audit, entry);
+    var decided = Object.assign({}, s.decided);
+    decided[e.invoice] = { action: 'Reversed', at: entry.at, by: MANAGER.name, reason: entry.reason };
+    this.commit({ audit: audit, decided: decided, revSeq: null, revReason: '', revAttest: false, openId: null, auditSeq: null },
+      apRec(e.seq) + ' reversed. ' + apRec(audit.length) + ' appended; the original is kept.');
+  }
+
+  verifySpot(id) {
+    var s = this.state, a = AUTO_BY[id];
+    if (!a || s.spot[a.id]) return;
+    var audit = apAppend(s.audit, {
+      at: apNow(), invoice: a.id, amount: a.amount, flag: 'Touchless (all rules passed)', sev: 'auto', action: 'Spot-Checked',
+      role: MANAGER.title, name: MANAGER.name, team: a.team,
+      reason: 'Spot-check: PO, delivery receipt and bank details re-checked by hand.', cbid: '—'
+    });
+    var spot = Object.assign({}, s.spot);
+    spot[a.id] = { by: MANAGER.name };
+    this.commit({ spot: spot, audit: audit, verifyId: null }, a.id + ' verified. Locked in the audit log.');
+  }
+
+  download(name, header, rows) {
+    try {
+      var blob = new Blob(['\ufeff' + apCsv([header].concat(rows))], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      this.flash('Downloaded ' + rows.length + (rows.length === 1 ? ' row' : ' rows') + ' as ' + name);
+    } catch (err) { this.flash('The browser blocked the download.'); }
+  }
+
+  caseRows(list, tab) {
+    var s = this.state, self = this, F = s.f[tab], q = F.q.trim().toLowerCase(), isEsc = tab === 'esc';
+    var rank = { high: 0, medium: 1 };
+    return list
+      .filter(function (i) { var st = self.status(i.id); return F.status === 'all' || (F.status === 'open' ? !!OPEN[st] : st === F.status); })
+      .filter(function (i) { return F.risk === 'all' || i.sev === F.risk; })
+      .filter(function (i) { return F.date === 'all' || apDay(isEsc ? i.esc.at : i.received) === F.date; })
+      .filter(function (i) {
+        return !q || [i.id, i.vendor, i.flag, i.po, i.who, isEsc ? i.esc.note : ''].join(' ').toLowerCase().indexOf(q) !== -1;
+      })
+      .sort(function (a, b) {
+        var oa = OPEN[self.status(a.id)] ? 0 : 1, ob = OPEN[self.status(b.id)] ? 0 : 1;
+        return (oa - ob) || (rank[a.sev] - rank[b.sev]) || (b.amount - a.amount);
+      });
+  }
+
+  renderVals() {
+    var s = this.state, self = this;
+    var team = TEAMS[s.team] ? s.team : 'all', T = TEAMS[team];
+    var tab = TAB_LABELS[s.tab] ? s.tab : 'queue';
+    var F = s.f[tab];
+    var inTeam = function (k) { return team === 'all' || k === team; };
+
+    // ---- scopes ----
+    var scopeQ = INVOICES.concat(HISTORY.filter(function (i) { return s.decided[i.id]; })).filter(function (i) { return inTeam(i.owner); });
+    var scopeE = ESCALATED.filter(function (i) { return inTeam(i.owner); });
+    var scopeA = team === 'clerk' ? [] : AUTO.filter(function (a) { return inTeam(a.team); });
+    var scopeL = s.audit.filter(function (e) { return inTeam(e.team); });
+    var openQ = scopeQ.filter(function (i) { return OPEN[self.status(i.id)]; });
+    var openE = scopeE.filter(function (i) { return OPEN[self.status(i.id)]; });
+
+    var caseView = function (i, isEsc) {
+      var st = self.status(i.id), dec = s.decided[i.id], rv = RISK_VIEW[i.sev], open = !!OPEN[st];
+      var when = isEsc ? i.esc.at : i.received;
+      return {
+        id: i.id, vendor: i.vendor, po: i.po, flag: i.flag, note: isEsc ? i.esc.note : '', amount: apFmt(i.amount),
+        risk: rv.label, riskCls: rv.cls, status: apSt(st), statusCls: STATUS_VIEW[st], queue: TEAMS[i.owner].role,
+        who: isEsc ? i.esc.by : i.who,
+        whoSub: dec && dec.by ? st + ' by ' + dec.by : TEAMS[i.owner].role,
+        day: apDay(when), time: apTime(when), canOpen: open, locked: !open,
+        open: function () { self.setState({ openId: i.id, autoId: null, auditSeq: null, menuOpen: false }); }
+      };
+    };
+
+    var qList = this.caseRows(scopeQ, 'queue'), qPage = this.paginate(qList, 'queue');
+    var eList = this.caseRows(scopeE, 'esc'), ePage = this.paginate(eList, 'esc');
+    var queueRows = qPage.rows.map(function (i) { return caseView(i, false); });
+    var escRows = ePage.rows.map(function (i) { return caseView(i, true); });
+    var qDefault = !s.f.queue.q.trim() && s.f.queue.status === 'open' && s.f.queue.risk === 'all' && s.f.queue.date === 'all';
+    var eDefault = !s.f.esc.q.trim() && s.f.esc.status === 'open' && s.f.esc.risk === 'all' && s.f.esc.date === 'all';
+
+    // ---- Auto-Approved ----
+    var fa = s.f.auto, q2 = fa.q.trim().toLowerCase();
+    var aList = scopeA.filter(function (a) { return fa.status === 'all' || (fa.status === 'verified' ? !!s.spot[a.id] : !s.spot[a.id]); })
+      .filter(function (a) { return fa.date === 'all' || a.paid === fa.date; })
+      .filter(function (a) { return !q2 || [a.id, a.vendor, a.po, a.grn, a.who].join(' ').toLowerCase().indexOf(q2) !== -1; });
+    var aPage = this.paginate(aList, 'auto');
+    var autoRows = aPage.rows.map(function (a) {
+      var v = s.spot[a.id];
+      return { id: a.id, vendor: a.vendor, po: a.po, match: a.svc ? 'Matched: Order & Service Bill' : 'Matched: Order, Delivery & Bill',
+        amount: apFmt(a.amount), paid: a.paid, who: a.who, queue: TEAMS[a.team].role, whoSub: v ? 'Verified by ' + v.by : TEAMS[a.team].role,
+        spotCls: v ? 'pill p-green' : 'pill p-yellow', spotLabel: v ? 'Verified' : 'Pending Spot-Check', canVerify: !v, isVerified: !!v,
+        verify: function () { self.setState({ verifyId: a.id }); },
+        open: function () { self.setState({ autoId: a.id, openId: null, auditSeq: null, menuOpen: false }); } };
+    });
+    var verifiedN = scopeA.filter(function (a) { return s.spot[a.id]; }).length;
+
+    // ---- Audit log ----
+    var reversedBy = {}, latest = {};
+    s.audit.forEach(function (e) {
+      if (e.action === 'Reversed' && e.revOf) reversedBy[e.revOf] = e.seq;
+      if (e.action === 'Approved' || e.action === 'Rejected' || e.action === 'On Hold' || e.action === 'Reversed') latest[e.invoice] = e.seq;
+    });
+    var fl = s.f.audit, q3 = fl.q.trim().toLowerCase();
+    var lList = scopeL.filter(function (e) { return fl.status === 'all' || e.action === fl.status; })
+      .filter(function (e) { var r = e.sev === 'auto' ? 'low' : e.sev; return fl.risk === 'all' || r === fl.risk; })
+      .filter(function (e) { return fl.date === 'all' || apDay(e.at) === fl.date; })
+      .filter(function (e) { return !q3 || [e.invoice, e.flag, e.name, e.role, e.reason, e.cbid, apRec(e.seq)].join(' ').toLowerCase().indexOf(q3) !== -1; })
+      .slice().reverse();
+    var lPage = this.paginate(lList, 'audit');
+    var auditRows = lPage.rows.map(function (e) {
+      var v = ACTION_VIEW[e.action] || { cls: 'pill p-neutral', label: e.action, lock: 'Locked' };
+      var canRev = (e.action === 'Approved' || e.action === 'Rejected') && !reversedBy[e.seq] && latest[e.invoice] === e.seq;
+      var note = reversedBy[e.seq] ? 'Reversed in ' + apRec(reversedBy[e.seq]) : (e.revOf ? 'Reverses ' + apRec(e.revOf) : '—');
+      return { seq: e.seq, at: e.at, invoice: e.invoice, amount: apFmt(e.amount),
+        flag: e.sev === 'auto' ? 'Touchless: passed all 14 rules' : e.flag,
+        risk: e.sev === 'high' ? 'High' : (e.sev === 'medium' ? 'Medium' : 'None (Routine)'),
+        riskCls: e.sev === 'high' ? 'pill p-red' : (e.sev === 'medium' ? 'pill p-amber' : 'pill p-neutral'),
+        actionLabel: v.label, actionCls: v.cls, lockText: v.lock,
+        role: e.role, name: e.name, reason: e.reason, cbid: e.cbid, recordId: apRec(e.seq), fingerprint: e.hash,
+        canReverse: canRev, hasOverrideNote: !canRev, overrideNote: canRev ? 'Reversible' : note,
+        reverse: function () { self.setState({ revSeq: e.seq, revReason: '', revAttest: false }); },
+        open: function () {
+          if (AUTO_BY[e.invoice]) self.setState({ autoId: e.invoice, openId: null, auditSeq: e.seq, menuOpen: false });
+          else self.setState({ openId: e.invoice, autoId: null, auditSeq: e.seq, menuOpen: false });
+        } };
+    });
+    var canRevSeq = function (seq) {
+      var e = s.audit.filter(function (x) { return x.seq === seq; })[0];
+      return !!e && (e.action === 'Approved' || e.action === 'Rejected') && !reversedBy[e.seq] && latest[e.invoice] === e.seq;
+    };
+    var chainOk = apVerify(s.audit);
+    var netCount = function (action) {
+      return scopeL.filter(function (e) { return e.action === action && !reversedBy[e.seq]; }).length;
+    };
+    var holdN = scopeQ.concat(scopeE).filter(function (i) { return self.status(i.id) === 'On Hold'; }).length;
+
+    // ---- header, KPIs, tabs ----
+    var teamOpts = [{ v: 'all', label: 'All Teams (Overview)' }].concat(TEAM_ORDER.map(function (k) { return { v: k, label: TEAMS[k].label }; }));
+    var staffN = TEAM_ORDER.reduce(function (n, k) { return n + TEAMS[k].members.length; }, 0);
+    var teamDesc = team === 'all'
+      ? 'Overseeing 3 teams and ' + staffN + ' staff: AP Clerks (' + TEAMS.clerk.members.join(', ') + '), Finance Leads (' + TEAMS.lead.members.join(', ') + ') and Controllers (' + TEAMS.controller.members.join(', ') + ').'
+      : T.label + ': ' + T.members.join(', ') + '. Handles ' + T.scope + '.';
+    var scopeWord = team === 'all' ? 'Across all 3 teams' : T.label;
+    var kpis = [
+      { label: 'Needs human review', value: String(openQ.length), tag: 'Pending', pillCls: 'pill p-yellow', sub: scopeWord },
+      { label: 'Escalated to you', value: String(openE.length), tag: 'Pending', pillCls: 'pill p-yellow', sub: 'Manager verification requests' },
+      { label: 'Payments on hold', value: String(holdN), tag: 'On Hold', pillCls: 'pill p-orange', sub: 'Paused for investigation' },
+      { label: 'Approved & released', value: String(netCount('Approved')), tag: 'Approved', pillCls: 'pill p-green', sub: 'Excludes reversed decisions' },
+      { label: 'Rejected', value: String(netCount('Rejected')), tag: 'Rejected', pillCls: 'pill p-red', sub: 'Vendor notified' }
+    ];
+    var counts = { queue: openQ.length, esc: openE.length, auto: scopeA.length, audit: scopeL.length };
+    var tabs = TAB_ORDER.map(function (k) {
+      var on = tab === k;
+      return { label: TAB_LABELS[k], count: counts[k], on: on, cls: on ? 'tab tab-on' : 'tab', pick: function () { self.setState({ tab: k, menuOpen: false }); } };
+    });
+
+    var dateSrc = tab === 'queue' ? scopeQ.map(function (i) { return apDay(i.received); })
+      : tab === 'esc' ? scopeE.map(function (i) { return apDay(i.esc.at); })
+      : tab === 'auto' ? scopeA.map(function (a) { return a.paid; }) : scopeL.map(function (e) { return apDay(e.at); });
+    var def = F_DEFAULT[tab];
+    var fb = {
+      q: F.q, status: F.status, date: F.date, risk: F.risk,
+      placeholder: { queue: 'Search invoice, vendor or PO', esc: 'Search invoice, vendor or note', auto: 'Search invoice, vendor or PO', audit: 'Search invoice, person or record' }[tab],
+      statusOpts: STATUS_OPTS[tab], dateOpts: apDateOpts(dateSrc), riskOpts: tab === 'audit' ? RISK_OPTS_AUDIT : RISK_OPTS,
+      showRisk: tab !== 'auto',
+      active: F.q.trim() !== '' || F.status !== def.status || F.date !== 'all' || F.risk !== 'all',
+      onQ: function (e) { self.setF(tab, { q: e.target.value }); },
+      onStatus: function (e) { self.setF(tab, { status: e.target.value }); },
+      onDate: function (e) { self.setF(tab, { date: e.target.value }); },
+      onRisk: function (e) { self.setF(tab, { risk: e.target.value }); },
+      clear: function () { var f = Object.assign({}, s.f); f[tab] = Object.assign({}, F_DEFAULT[tab]); self.setState({ f: f }); }
+    };
+    var pg = { queue: qPage.pg, esc: ePage.pg, auto: aPage.pg, audit: lPage.pg }[tab];
+    var slug = team === 'all' ? 'all-teams' : team + '-team';
+    var downloadCsv = function () {
+      var caseCsv = function (list, isEsc) {
+        return list.map(function (i) {
+          var st = self.status(i.id), dec = s.decided[i.id];
+          return [i.id, i.vendor, i.po, i.amount, RISK_VIEW[i.sev].label, i.flag, TEAMS[i.owner].label, isEsc ? i.esc.by : i.who,
+            isEsc ? i.esc.at : i.received, isEsc ? i.esc.note : '', apSt(st), dec && dec.by ? dec.by : ''];
+        });
+      };
+      if (tab === 'queue') self.download('ap-guard-needs-review-' + slug + '.csv',
+        ['Invoice', 'Vendor', 'PO', 'Amount (INR)', 'Risk', 'Why it stopped', 'Queue', 'Assigned to', 'Received', 'Escalation note', 'Status', 'Actioned by'], caseCsv(qList, false));
+      else if (tab === 'esc') self.download('ap-guard-escalated-' + slug + '.csv',
+        ['Invoice', 'Vendor', 'PO', 'Amount (INR)', 'Risk', 'Reason', 'Team', 'Escalated by', 'Escalated at', 'Escalation note', 'Status', 'Actioned by'], caseCsv(eList, true));
+      else if (tab === 'auto') self.download('ap-guard-auto-approved-' + slug + '.csv',
+        ['Invoice', 'Vendor', 'PO', 'Receipt', 'Match', 'Amount (INR)', 'Paid', 'Spot-checker', 'Spot-check', 'Verified by'],
+        aList.map(function (a) { var v = s.spot[a.id]; return [a.id, a.vendor, a.po, a.grn, a.svc ? 'Matched: Order & Service Bill' : 'Matched: Order, Delivery & Bill', a.amount, a.paid, a.who, v ? 'Verified' : 'Pending Spot-Check', v ? v.by : '']; }));
+      else self.download('ap-guard-audit-log-' + slug + '.csv',
+        ['Record ID', 'Seq', 'Timestamp', 'Invoice', 'Amount (INR)', 'Risk', 'Flag', 'Action', 'Actioned by', 'Role', 'Team', 'Reason', 'Call-back ID', 'Reverses', 'Fingerprint'],
+        lList.map(function (e) { return [apRec(e.seq), e.seq, e.at, e.invoice, e.amount, e.sev === 'auto' ? 'None (Routine)' : RISK_VIEW[e.sev].label, e.flag,
+          (ACTION_VIEW[e.action] || { label: e.action }).label, e.name, e.role, TEAMS[e.team] ? TEAMS[e.team].label : '', e.reason, e.cbid, e.revOf ? apRec(e.revOf) : '', e.hash]; }));
+    };
+
+    // ---- evidence drawer ----
+    var inv = s.openId && ALL_BY[s.openId] && (OPEN[this.status(s.openId)] || s.auditSeq) ? ALL_BY[s.openId] : null;
+    var fromAudit = !!(inv && s.auditSeq);
+    var d = { id: '', vendor: '', amount: '', flag: '', riskLabel: '', riskCls: 'pill', status: '', statusCls: 'pill', rule: '', why: '', facts: [], leftLabel: '', rightLabel: '',
+      fieldRows: [], lineRows: [], po: '', diffCount: '', needsFriction: false, frictionNote: '', isEsc: false, escNote: '', escBy: '', escTeam: '', escAt: '',
+      hasHold: false, holdNote: '', canHold: false, own: [], trail: [] };
+    if (inv) {
+      var st = this.status(inv.id), dec = s.decided[inv.id];
+      var hist = s.audit.filter(function (e) { return e.invoice === inv.id; });
+      var lastDec = hist.filter(function (e) { return e.action !== 'Escalated'; }).slice(-1)[0];
+      var own = [
+        { k: 'Queue', v: TEAMS[inv.owner].label, s: TEAMS[inv.owner].members.join(', ') },
+        { k: 'Assigned to', v: inv.who, s: TEAMS[inv.owner].role + ' · since ' + inv.received }
+      ];
+      if (inv.esc) own.push({ k: 'Escalated by', v: inv.esc.by, s: inv.esc.at });
+      own.push(lastDec ? { k: 'Last actioned by', v: lastDec.name, s: (ACTION_VIEW[lastDec.action] || { label: lastDec.action }).label + ' · ' + lastDec.at }
+        : { k: 'Last actioned by', v: 'No decision yet', s: 'Waiting for review' });
+      var trail = [{ at: inv.received, who: 'AP Guard', role: 'System', what: 'Stopped by ' + inv.rule.split(' · ')[0] + ' and assigned to ' + inv.who }]
+        .concat(hist.map(function (e) { return { at: e.at, who: e.name, role: e.role, what: (ACTION_VIEW[e.action] || { label: e.action }).label }; }));
+      d = {
+        id: inv.id, vendor: inv.vendor, amount: apFmt(inv.amount), flag: inv.flag, rule: inv.rule, why: inv.why,
+        riskLabel: RISK_VIEW[inv.sev].label + ' risk', riskCls: RISK_VIEW[inv.sev].cls,
+        status: apSt(st), statusCls: STATUS_VIEW[st], own: own, trail: trail,
+        facts: [
+          { k: 'Amount', v: apFmt(inv.amount) }, { k: 'PO / work order', v: inv.po }, { k: 'Captured via', v: inv.enteredBy }, { k: 'Vendor ID', v: inv.vendorId }
+        ],
+        leftLabel: inv.leftLabel, rightLabel: inv.rightLabel,
+        fieldRows: inv.fields.map(function (f) {
+          var bad = !f.ok;
+          return { f: f.f, a: f.a, b: f.b, tag: f.tag || (bad ? 'Differs' : 'Match'),
+            tagCls: f.neutral ? 'pill p-neutral' : (bad ? (f.warn ? 'pill p-amber' : 'pill p-red') : 'pill p-green'),
+            bg: bad && !f.warn ? 'diff' : '', valCls: bad && !f.warn ? 'val-bad' : '' };
+        }),
+        lineRows: inv.lines.map(function (l) {
+          var over = l.iq > l.pq, rate = l.ir !== l.pr, bad = over || rate;
+          return { n: l.n, d: l.d, pq: apNum(l.pq), iq: apNum(l.iq), pr: apFmt(l.pr), ir: apFmt(l.ir),
+            tag: over ? 'Qty over PO' : (rate ? 'Rate differs' : 'Match'), tagCls: bad ? 'pill p-red' : 'pill p-green', bg: bad ? 'diff' : '' };
+        }),
+        po: inv.po + ' · ' + inv.lines.length + (inv.lines.length === 1 ? ' line' : ' lines'),
+        diffCount: inv.fields.filter(function (f) { return !f.ok; }).length + ' of ' + inv.fields.length + ' checks need attention',
+        needsFriction: apFriction(inv),
+        frictionNote: inv.type === 'BANK'
+          ? 'Bank details differ, so approval asks for a typed justification and a Call-Back Verification Reference ID before it unlocks.'
+          : 'Value is above ₹50,000, so approval asks for a typed justification and a Call-Back Verification Reference ID before it unlocks.',
+        isEsc: !!inv.esc, escNote: inv.esc ? inv.esc.note : '', escBy: inv.esc ? inv.esc.by : '',
+        escTeam: TEAMS[inv.owner].label, escAt: inv.esc ? inv.esc.at : '',
+        hasHold: st === 'On Hold' || st === 'Reversed',
+        holdNote: dec ? (st === 'On Hold' ? 'Placed on hold by ' + dec.by + ' on ' + dec.at + ': ' + dec.reason
+          : 'Earlier decision reversed by ' + dec.by + ' on ' + dec.at + ': ' + dec.reason) : '',
+        canHold: st !== 'On Hold',
+        readOnly: fromAudit, live: !fromAudit, showFriction: !fromAudit && apFriction(inv),
+        auditRec: fromAudit ? apRec(s.auditSeq) : '',
+        canReverse: fromAudit && canRevSeq(s.auditSeq),
+        reverse: function () { self.setState({ revSeq: s.auditSeq, revReason: '', revAttest: false }); }
+      };
+    }
+
+    var au = s.autoId ? AUTO_BY[s.autoId] : null;
+    var ad = { id: '', vendor: '', amount: '', paid: '', who: '', facts: [], lineRows: [], ruleRows: [], matchNote: '', recvLabel: '', spotCls: 'pill', spotLabel: '',
+      verified: false, canVerify: false, verifiedNote: '', verifiedBy: '', verifiedAt: '', verify: function () {}, own: [], trail: [] };
+    if (au) {
+      var av = s.spot[au.id];
+      var ahist = s.audit.filter(function (e) { return e.invoice === au.id; });
+      var vEntry = ahist.filter(function (e) { return e.action === 'Spot-Checked'; }).slice(-1)[0];
+      var aown = [
+        { k: 'Queue', v: TEAMS[au.team].label, s: 'Weekly spot-checks' },
+        { k: 'Spot-checker', v: au.who, s: TEAMS[au.team].role },
+        vEntry ? { k: 'Verified by', v: vEntry.name, s: vEntry.at } : { k: 'Verified by', v: 'Not verified yet', s: 'Pending Spot-Check' }
+      ];
+      var atrail = [{ at: au.paid, who: 'AP Guard', role: 'System', what: 'Paid automatically after passing all 14 rules' }]
+        .concat(ahist.map(function (e) { return { at: e.at, who: e.name, role: e.role, what: (ACTION_VIEW[e.action] || { label: e.action }).label }; }));
+      ad = {
+        id: au.id, vendor: au.vendor, amount: apFmt(au.amount), paid: au.paid, who: au.who, own: aown, trail: atrail,
+        facts: [
+          { k: 'Amount', v: apFmt(au.amount) }, { k: 'Purchase order', v: au.po }, { k: au.svc ? 'Service entry' : 'Goods receipt', v: au.grn },
+          { k: 'Paid', v: au.paid }, { k: 'Vendor ID', v: au.vid }, { k: 'Remit-to bank', v: au.bank + ' (matches master)' }
+        ],
+        lineRows: au.lines.map(function (l, ix) { return { n: (ix + 1) * 10, d: l.d, q: apNum(l.q), r: apFmt(l.r) }; }),
+        ruleRows: RULES.map(function (r) { return { id: r[0], label: r[1], ev: apRuleEvidence(au, r[0]) }; }),
+        matchNote: (au.svc ? 'Matched: Order & Service Bill · ' : 'Matched: Order, Delivery & Bill · ') + au.po + ' · ' + au.grn,
+        recvLabel: au.svc ? 'Svc entry' : 'GRN qty',
+        spotCls: av ? 'pill p-green' : 'pill p-yellow', spotLabel: av ? 'Verified' : 'Pending Spot-Check',
+        verified: !!av, canVerify: !av, verifiedNote: av ? 'Verified by ' + av.by + ' · locked in the audit log' : '',
+        verifiedBy: av ? (vEntry ? vEntry.name : av.by) : '', verifiedAt: vEntry ? vEntry.at : '',
+        verify: function () { self.setState({ verifyId: au.id }); }
+      };
+    }
+
+    // ---- decision modal ----
+    var mm = s.modal;
+    var m = { title: '', sub: '', friction: false, hasChips: false, chips: [], triggers: [], reasonLabel: '', reasonPlaceholder: '', reasonHelp: '', reasonHelpCls: 'h',
+      cbHelp: '', cbHelpCls: 'h', hasCbStatus: false, confirmLabel: '', confirmCls: 'btn btn-lg', confirmDisabled: true };
+    if (mm && inv) {
+      var len = s.reason.trim().length, cb = s.cbid.trim(), cbOk = CB_RE.test(cb), valid = this.isValid();
+      var chipsOf = function (list) { return list.map(function (r) { return { label: r, pick: function () { self.setState({ reason: r + '. ' }); } }; }); };
+      if (mm.kind === 'reject') {
+        Object.assign(m, { title: 'Reject and notify the vendor', sub: 'The invoice leaves review with status Rejected. Your reason is sent to the vendor and written to the audit log.',
+          hasChips: true, chips: chipsOf(REJECT_REASONS),
+          reasonLabel: 'Reason sent to the vendor', reasonPlaceholder: 'State what does not match and what the vendor should send.',
+          reasonHelp: len >= 10 ? 'Ready.' : len + ' / 10 characters minimum.', reasonHelpCls: len >= 10 ? 'h-good' : 'h',
+          confirmLabel: 'Reject & Notify Vendor', confirmCls: 'btn btn-lg btn-reject' });
+      } else if (mm.kind === 'hold') {
+        Object.assign(m, { title: 'Place this payment on hold', sub: 'Payment is paused while you investigate. The invoice stays open with status On Hold, and you can approve or reject it later.',
+          hasChips: true, chips: chipsOf(HOLD_REASONS),
+          reasonLabel: 'Hold reason (required)', reasonPlaceholder: 'What are you checking, and with whom?',
+          reasonHelp: len >= 10 ? 'Ready.' : len + ' / 10 characters minimum.', reasonHelpCls: len >= 10 ? 'h-good' : 'h',
+          confirmLabel: 'Place on Hold', confirmCls: 'btn btn-lg btn-hold-solid' });
+      } else if (mm.friction) {
+        var triggers = [];
+        if (inv.type === 'BANK') triggers.push({ key: 'Bank account mismatch', text: 'Remit-to bank differs from Vendor Master' });
+        if (inv.amount > 50000) triggers.push({ key: 'Amount threshold', text: apFmt(inv.amount) + ' exceeds ₹50,000 controlled limit' });
+        Object.assign(m, { title: inv.type === 'BANK' ? 'Verify the bank change before money moves' : 'Confirm a high-value release',
+          sub: 'Confirm stays locked until you write a justification, enter the call-back reference and tick the confirmation.',
+          friction: true, triggers: triggers,
+          reasonLabel: 'Typed justification', reasonPlaceholder: 'What did you check, with whom, and what did they confirm?',
+          reasonHelp: len >= 20 ? 'Justification recorded.' : len + ' / 20 characters minimum.', reasonHelpCls: len >= 20 ? 'h-good' : 'h',
+          hasCbStatus: !!cb, cbHelp: cbOk ? 'Reference format OK.' : 'Use the format CB-YYMMDD-NNN, e.g. CB-261215-014.',
+          cbHelpCls: !cb ? 'h' : (cbOk ? 'h-good' : 'h-bad'),
+          confirmLabel: valid ? 'Confirm approval & release ' + apFmt(inv.amount) : 'Complete all three checks to unlock',
+          confirmCls: 'btn btn-lg btn-approve' });
+      } else {
+        Object.assign(m, { title: 'Release this invoice to ERP for payment', sub: 'The invoice leaves review with status Approved, and your name is written to the audit log.',
+          reasonLabel: 'Resolution note (optional)', reasonPlaceholder: 'e.g. Total confirmed against the scanned image.',
+          reasonHelp: 'Optional for this exception. Recorded in the audit log.',
+          confirmLabel: 'Approve & Release to ERP', confirmCls: 'btn btn-lg btn-approve' });
+      }
+      m.confirmDisabled = !valid;
+    }
+
+    // ---- reverse modal ----
+    var re = this.revEntry();
+    var rlen = s.revReason.trim().length;
+    var rv = { recordId: '', invoice: '', amount: '', action: '', actionCls: 'pill', name: '', role: '', at: '', reason: '', help: '', helpCls: 'h', disabled: true };
+    if (re) {
+      var rav = ACTION_VIEW[re.action];
+      rv = { recordId: apRec(re.seq), invoice: re.invoice, amount: apFmt(re.amount), action: rav.label, actionCls: rav.cls, name: re.name, role: re.role, at: re.at,
+        reason: 'Original reason: ' + re.reason,
+        help: rlen >= 30 ? 'Justification recorded.' : rlen + ' / 30 characters minimum.', helpCls: rlen >= 30 ? 'h-good' : 'h',
+        disabled: !(rlen >= 30 && s.revAttest) };
+    }
+
+    return {
+      me: MANAGER, signedIn: s.signedIn, notSignedIn: !s.signedIn, menuOpen: s.menuOpen,
+      toggleMenu: function () { self.setState({ menuOpen: !s.menuOpen }); },
+      signOut: function () { self.commit({ signedIn: false, openId: null, autoId: null, modal: null, revSeq: null, menuOpen: false }, 'You have signed out.'); },
+      signBackIn: function () { self.commit({ signedIn: true }, 'Signed in as ' + MANAGER.name + ' (' + MANAGER.title + ')'); },
+      team: team, teamOpts: teamOpts, teamDesc: teamDesc,
+      onTeam: function (e) { var v = e.target.value; self.setState({ team: TEAMS[v] ? v : 'all', f: apFresh(), openId: null, autoId: null }); },
+      kpis: kpis, tabs: tabs, fb: fb, pg: pg, downloadCsv: downloadCsv,
+      isQueue: tab === 'queue', isEsc: tab === 'esc', isAuto: tab === 'auto', isAudit: tab === 'audit',
+      queueRows: queueRows, hasQueueRows: queueRows.length > 0, queueEmpty: queueRows.length === 0,
+      queueEmptyTitle: qDefault ? 'Nothing waiting for review' : 'No invoices match these filters',
+      queueEmptyBody: qDefault ? 'Every exception for this view has a decision. Each one is in the Activity & Audit Log.' : 'Change or clear the filters to see more.',
+      escRows: escRows, hasEscRows: escRows.length > 0, escEmpty: escRows.length === 0,
+      escEmptyTitle: eDefault ? 'No open escalations' : 'No escalations match these filters',
+      escEmptyBody: eDefault ? 'When a team member sends a Request Manager Verification note, the case appears here.' : 'Change or clear the filters to see more.',
+      autoRows: autoRows, hasAutoRows: autoRows.length > 0, autoEmpty: autoRows.length === 0, autoHasScope: scopeA.length > 0,
+      spotProgress: verifiedN + ' of ' + scopeA.length + ' verified',
+      autoEmptyTitle: team === 'clerk' ? 'No auto-approved records for this team' : 'No records match these filters',
+      autoEmptyBody: team === 'clerk' ? 'AP Clerks do not spot-check touchless invoices. Finance Leads and Controllers do.' : 'Change or clear the filters to see touchless invoices.',
+      verifyOpen: !!(s.verifyId && AUTO_BY[s.verifyId] && !s.spot[s.verifyId]),
+      vf: s.verifyId && AUTO_BY[s.verifyId] ? { id: s.verifyId, vendor: AUTO_BY[s.verifyId].vendor, amount: apFmt(AUTO_BY[s.verifyId].amount) } : { id: '', vendor: '', amount: '' },
+      cancelVerify: function () { self.setState({ verifyId: null }); },
+      confirmVerify: function () { self.verifySpot(s.verifyId); },
+      auditRows: auditRows, hasAuditRows: auditRows.length > 0, auditEmpty: auditRows.length === 0,
+      auditEmptyTitle: scopeL.length ? 'No records match these filters' : 'No actions recorded yet',
+      auditEmptyBody: scopeL.length ? 'Change or clear the filters to see more of the log.' : 'Team and manager actions appear here as soon as they happen.',
+      auditScopeNote: (team === 'all' ? 'Company-wide log, every team and the manager' : T.label + ' cases, including manager actions on them') + ', newest first: ' + scopeL.length + (scopeL.length === 1 ? ' entry.' : ' entries.'),
+      chainCls: chainOk ? 'pill p-green' : 'pill p-red', chainLabel: chainOk ? 'Record intact' : 'Record broken',
+      drawerOpen: !!inv, d: d,
+      closeDrawer: function () { self.setState({ openId: null, modal: null, auditSeq: null }); },
+      openApprove: function () { self.openDecision('approve'); },
+      openReject: function () { self.openDecision('reject'); },
+      openHold: function () { self.openDecision('hold'); },
+      autoDrawerOpen: !!au, ad: ad, closeAuto: function () { self.setState({ autoId: null, auditSeq: null }); },
+      modalOpen: !!(mm && inv), m: m,
+      reason: s.reason, cbid: s.cbid, attest: s.attest,
+      onReason: function (e) { self.setState({ reason: e.target.value }); },
+      onCbid: function (e) { self.setState({ cbid: e.target.value }); },
+      onAttest: function (e) { self.setState({ attest: !!e.target.checked }); },
+      closeModal: function () { self.setState({ modal: null }); },
+      confirmDecision: function () { self.confirm(); },
+      revOpen: !!re, rv: rv, revReason: s.revReason, revAttest: s.revAttest,
+      onRevReason: function (e) { self.setState({ revReason: e.target.value }); },
+      onRevAttest: function (e) { self.setState({ revAttest: !!e.target.checked }); },
+      cancelReverse: function () { self.setState({ revSeq: null }); },
+      confirmReverse: function () { self.reverse(); },
+      toast: s.toast, hasToast: !!s.toast,
+      resetDemo: function () {
+        var f = self.fresh();
+        self.commit(Object.assign(f, { team: team, tab: tab }), 'Test data reset to the starting set.');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
