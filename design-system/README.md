@@ -27,15 +27,13 @@ https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P/?node-id=37-2
 - **Plus Jakarta Sans** for all interface text.
 - **JetBrains Mono** for invoice IDs, amounts, timestamps and hex codes.
 
-## Where Figma and the prototype differ
+## Figma and the prototype match
 
-The Figma page was made before the "adjusted palette" was applied to the prototype on 18 Dec 2026. Most values match. These status colors are different:
+On 19 Dec 2026 the Figma page was updated to the adjusted palette the prototype uses, so the two now agree:
 
-| Role | Figma page | Prototype and `tokens.css` |
-| --- | --- | --- |
-| Warning pill (Pending, On Hold, Medium) | Orange: background `#FFF4EA`, text `#B4500F` | Amber: background `#FFFBEB`, text `#854D0E`, border `#FCD98A` |
-| Warning solid (Hold Payment) | `#FC8A24` | `#B45309` |
-| Success text | `#0B7A60` | `#075E4A` (solid button stays `#0B7A60`) |
-| Danger text | `#B42330` | `#9B1D29` |
-| Info text (Escalated) | `#3C549C` | `#2F4482` |
-| Neutral pill text | `#5B5B76` | `#45455F` |
+- **Amber** replaces orange for warnings (Pending, On Hold, Medium risk), with an Amber scale in the primitives.
+- Status text is darker: success `#075E4A`, danger `#9B1D29`, info `#2F4482`, neutral `#45455F`.
+- Status pills have a 1px border, like in the prototype.
+- There is no orange accent. `brand/accent` is indigo-400 `#8E7FF0`.
+
+`tokens.css` uses the same values.
