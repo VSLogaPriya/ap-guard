@@ -14,7 +14,7 @@ Figma comes first. When the design changes, it changes in Figma, and this folder
 
 ## What the design system covers
 
-- **Color:** 86 base colors (`--indigo-600`) and 60 color tokens with a meaning (`--color-text-primary`). Each token has a Light and a Dark value. Dark mode switches on with `data-theme="dark"` on the page. The Dark values and dark shadows match the Figma Dark mode exactly.
+- **Color:** 86 base colors (`--indigo-600`) and 60 color tokens with a meaning (`--color-text-primary`). Each token has a Light and a Dark value. Dark mode switches on with `data-theme="dark"` on the page.
 - **Typography:** 2 fonts and 24 text styles in Material-style groups: Display, Headline, Title, Body, Label and Mono.
 - **Spacing:** one scale based on 4px, from `--space-0` to `--space-96`.
 - **Corner radius:** 6 steps: `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24 and `full`.
