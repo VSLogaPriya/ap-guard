@@ -7,6 +7,8 @@ Figma comes first. When the design changes, it changes in Figma, and this folder
 
 | File | What it is |
 | --- | --- |
+| `index.html` | **Start here.** Every design system page from Figma in one file, with a menu on the left: Cover, the 7 Foundations pages and Component docs. Double-click it to open it in your browser. It works even from inside the ZIP. |
+| `pages/` | The same 9 pages as separate pictures (PNG), shown below. |
 | `tokens.css` | Every Figma variable as a CSS variable: colors (Light and Dark), spacing, corner radius, font sizes, line heights, font weights and shadows. It also has one CSS class for each of the 24 Figma text styles. |
 | [`FIGMA-TO-CODE.md`](FIGMA-TO-CODE.md) | A plain-language guide that matches Figma to code: variables, text styles, components and the 23 screens. Start here if you want to rebuild a screen from code in Figma. |
 | `palette.html` / `palette.png` | The Figma page "Color palette – from references", where the colors came from. |
@@ -28,3 +30,44 @@ Figma comes first. When the design changes, it changes in Figma, and this folder
 ## How the prototype uses it
 
 `prototype/index.html` has the whole of `tokens.css` built in, and its styles use only these variables. So a change to a token value changes the prototype everywhere that token is used.
+
+## All pages
+
+These are exported straight from Figma (Light mode, version "Design system v2.1").
+
+### Cover
+
+![Cover](pages/00%20Cover.png)
+
+### Foundations – Color
+
+![Foundations – Color](pages/01%20Foundations%20%E2%80%93%20Color.png)
+
+### Foundations – Typography
+
+![Foundations – Typography](pages/02%20Foundations%20%E2%80%93%20Typography.png)
+
+### Foundations – Spacing & Radius
+
+![Foundations – Spacing & Radius](pages/03%20Foundations%20%E2%80%93%20Spacing%20%26%20Radius.png)
+
+### Foundations – Elevation
+
+![Foundations – Elevation](pages/04%20Foundations%20%E2%80%93%20Elevation.png)
+
+### Foundations – Layout & Grid
+
+![Foundations – Layout & Grid](pages/05%20Foundations%20%E2%80%93%20Layout%20%26%20Grid.png)
+
+### Foundations – Iconography
+
+![Foundations – Iconography](pages/06%20Foundations%20%E2%80%93%20Iconography.png)
+
+### Foundations – States
+
+![Foundations – States](pages/07%20Foundations%20%E2%80%93%20States.png)
+
+### Component docs
+
+![Component docs](pages/08%20Component%20docs.png)
+

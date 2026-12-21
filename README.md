@@ -10,7 +10,7 @@ Invoices that an automated (n8n + AI) pipeline can safely approve go through on 
 | --- | --- |
 | `prototype/` | The working prototype, as a single file: `index.html`. |
 | `screens/` | Pictures of the 23 main screens, exported straight from Figma ("Design system v2"), so you can browse the design without opening anything. |
-| `design-system/` | The design system in code: `tokens.css` (every Figma variable as a CSS variable) and [FIGMA-TO-CODE.md](design-system/FIGMA-TO-CODE.md), a guide that shows which Figma layer matches which piece of code. See its [README](design-system/README.md). |
+| `design-system/` | Every design system page from Figma (open `design-system/index.html` to browse them all in one file), plus the design system in code: `tokens.css` (every Figma variable as a CSS variable) and [FIGMA-TO-CODE.md](design-system/FIGMA-TO-CODE.md), a guide that shows which Figma layer matches which piece of code. See its [README](design-system/README.md). |
 
 ## How to open the prototype
 
