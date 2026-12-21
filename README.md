@@ -9,7 +9,7 @@ Invoices that an automated (n8n + AI) pipeline can safely approve go through on 
 | Folder | What it holds |
 | --- | --- |
 | `prototype/` | The working prototype, as a single file: `index.html`. |
-| `screens/` | Pictures of the 23 main screens, exported straight from Figma ("Design system v2"), so you can browse the design without opening anything. |
+| `screens/` | Pictures of the 23 main screens, exported straight from Figma, so you can browse the design without opening anything. `screens/dark/` has the same 23 screens in Dark mode. |
 | `design-system/` | Every design system page from Figma (open `design-system/index.html` to browse them all in one file), plus the design system in code: `tokens.css` (every Figma variable as a CSS variable) and [FIGMA-TO-CODE.md](design-system/FIGMA-TO-CODE.md), a guide that shows which Figma layer matches which piece of code. See its [README](design-system/README.md). |
 
 ## How to open the prototype
@@ -20,6 +20,8 @@ The whole prototype is one file: `prototype/index.html`. It has everything built
 2. Open the ZIP, go into the `prototype` folder and double-click `index.html`. It opens in your web browser.
 
 You can also download just that file: open `prototype/index.html` on GitHub, click the **Download raw file** arrow at the top right, and double-click the downloaded file.
+
+**Dark mode:** click the **Dark mode** button at the bottom left of the prototype to switch, and click it again to go back to Light. The prototype remembers your choice. It always starts in Light the first time.
 
 **Just want to look online?** The live version is here: https://claude.ai/artifact/T1yobQUtHiwWWwydqoztpS
 
