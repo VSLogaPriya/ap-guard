@@ -9,8 +9,8 @@ Invoices that an automated (n8n + AI) pipeline can safely approve go through on 
 | Folder | What it holds |
 | --- | --- |
 | `prototype/` | The working prototype, as a single file: `index.html`. |
-| `screens/` | Pictures of the 23 main screens (latest indigo design), so you can browse the design without opening anything. |
-| `design-system/` | The color palette page, the design tokens (colors, fonts, shadows) and a guide to what each color means. See its [README](design-system/README.md). |
+| `screens/` | Pictures of the 23 main screens, exported straight from Figma ("Design system v2"), so you can browse the design without opening anything. |
+| `design-system/` | The design system in code: `tokens.css` (every Figma variable as a CSS variable) and [FIGMA-TO-CODE.md](design-system/FIGMA-TO-CODE.md), a guide that shows which Figma layer matches which piece of code. See its [README](design-system/README.md). |
 
 ## How to open the prototype
 
@@ -29,4 +29,5 @@ Fonts load from the internet. Without a connection the page still works, just wi
 
 - Figma: https://www.figma.com/design/3Xj4E7RUkm55pMM3rvVZ5P
 - Screen pictures: see the [`screens/`](screens/) folder.
-- Colors and fonts: see the [`design-system/`](design-system/) folder. Its page on GitHub shows a picture of the full palette, and `palette.html` opens the same page on your computer.
+- Design system: the Figma file has a Cover page, Foundations pages (Color, Typography, Spacing & Radius, Elevation, Layout & Grid, Iconography, States), Component docs and the Components page. The 23 screens are built only from those components, color tokens and text styles.
+- Figma and code use the same names. For example, the Figma variable `color/bg/canvas` is `var(--color-bg-canvas)` in code. [FIGMA-TO-CODE.md](design-system/FIGMA-TO-CODE.md) explains the full mapping.

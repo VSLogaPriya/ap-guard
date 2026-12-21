@@ -1,77 +1,350 @@
-/* AP Guard design tokens
-   Taken from the prototype (prototype/index.html). Adjusted indigo palette.
-   Import with: <link rel="stylesheet" href="tokens.css"> */
+/* ==========================================================================
+   AP Guard design tokens
+   Generated from the Figma file "AP Guard" (Design system v2).
+   Every name here matches a Figma variable, style or effect one-to-one:
+     Figma variable  bg/canvas     ->  CSS  var(--color-bg-canvas)
+     Figma variable  space/16      ->  CSS  var(--space-16)
+     Figma variable  radius/sm     ->  CSS  var(--radius-sm)
+     Figma text style Body/Large   ->  CSS  class .ts-body-large
+     Figma effect    Elevation/1   ->  CSS  var(--elev-1)
+   Do not edit values here by hand: change Figma first, then update this file.
+   See design-system/FIGMA-TO-CODE.md for the full map.
+   ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
-
+/* 1. Primitives: the raw palette (Figma collection "Primitives").
+      Components never use these directly; they use the semantic tokens below. */
 :root {
-  /* Surfaces */
-  --canvas: #F5F4FC;        /* page background */
-  --surface: #FFFFFF;       /* cards, tables, drawers */
-  --surface-2: #ECEBF5;     /* table headers, subtle fills */
-  --row-hover: #F7F6FC;
-  --line: #E4E4F0;          /* default borders and dividers */
-  --line-strong: #CCCCD8;   /* inputs, buttons, menus */
-
-  /* Text */
-  --ink: #181830;           /* primary text */
-  --ink-2: #5B5B76;         /* secondary text, labels */
-  --ink-3: #6E6E88;         /* hints, metadata */
-
-  /* Brand / action */
-  --brand: #5B4BDB;         /* primary buttons, active tab, links */
-  --brand-hover: #4835B0;
-  --brand-subtle: #F2F0FE;  /* selected chips, hover tints */
-  --focus: #8E7FF0;         /* focus ring */
-  --focus-tint: #F2F0FE;
-
-  /* Success (Approved, Verified) */
-  --success-bg: #E6FAF4;
-  --success-border: #A6E3CF;
-  --success-text: #075E4A;
-  --success-solid: #0B7A60; /* Approve & Release, Verify */
-
-  /* Warning (Pending, On Hold, Medium risk) */
-  --warning-bg: #FFFBEB;
-  --warning-border: #FCD98A;
-  --warning-text: #854D0E;
-  --warning-solid: #B45309; /* Hold Payment */
-  --warning-solid-hover: #92400E;
-
-  /* Danger (High risk, Rejected, Reversed) */
-  --danger-bg: #FDECEE;
-  --danger-border: #F5BEC4;
-  --danger-text: #9B1D29;
-  --danger-solid: #C9303C;  /* Reject & Notify */
-
-  /* Info (Escalated) */
-  --info-bg: #EBEFFB;
-  --info-border: #C9D3F2;
-  --info-text: #2F4482;
-  --info-dot: #4860B4;
-
-  /* Neutral pill */
-  --neutral-bg: #ECEBF5;
-  --neutral-border: #DCDCEA;
-  --neutral-text: #45455F;
-
-  /* Type */
-  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; /* IDs, amounts, timestamps (tabular numerals) */
-  --text-xs: 11.5px;   /* table headers, uppercase, letter-spacing .05em */
-  --text-sm: 12.5px;   /* mono values, sub-labels */
-  --text-md: 14px;     /* body and table cells */
-  --heading-tracking: -0.02em;
-
-  /* Radius */
-  --radius-sm: 6px;    /* menus */
-  --radius-md: 7px;    /* buttons, selects */
-  --radius-lg: 8px;    /* cards, tables */
-  --radius-pill: 999px;
-
-  /* Elevation */
-  --elev1: 0 1px 2px rgba(24,24,48,.04), 0 1px 3px rgba(24,24,48,.03);
-  --elev1-hover: 0 4px 10px -2px rgba(24,24,48,.07);
-  --elev2: 0 4px 12px -2px rgba(24,24,48,.08), 0 2px 4px -1px rgba(24,24,48,.04);
-  --elev3: 0 20px 40px -8px rgba(24,24,48,.16), 0 8px 16px -4px rgba(24,24,48,.06);
+  /* indigo */
+  --indigo-50: #F2F0FE;
+  --indigo-100: #E4E0FD;
+  --indigo-200: #CBC3FA;
+  --indigo-300: #B4A8F0;
+  --indigo-400: #8E7FF0;
+  --indigo-500: #6C5CE7;
+  --indigo-600: #5B4BDB;
+  --indigo-700: #4835B0;
+  --indigo-800: #36288A;
+  --indigo-900: #241B5E;
+  /* plum */
+  --plum-50: #F5EEFB;
+  --plum-100: #EADCF7;
+  --plum-300: #A878D8;
+  --plum-500: #7A45B8;
+  --plum-700: #5A2E95;
+  --plum-800: #482478;
+  --plum-900: #2E1650;
+  /* mint */
+  --mint-50: #E6FAF4;
+  --mint-100: #CCF0E4;
+  --mint-200: #A6E3CF;
+  --mint-300: #6FE3C4;
+  --mint-400: #1BD4A8;
+  --mint-600: #0E9F7E;
+  --mint-700: #0B7A60;
+  --mint-800: #075E4A;
+  --mint-900: #064A3A;
+  /* amber */
+  --amber-50: #FFFBEB;
+  --amber-100: #FEF3C7;
+  --amber-300: #FCD98A;
+  --amber-600: #D97706;
+  --amber-700: #B45309;
+  --amber-800: #92400E;
+  --amber-900: #854D0E;
+  /* orange */
+  --orange-50: #FFF4EA;
+  --orange-100: #FFE2C8;
+  --orange-300: #FDB07A;
+  --orange-400: #FC8A24;
+  --orange-500: #F57A2B;
+  --orange-700: #B4500F;
+  --orange-900: #6B2E07;
+  /* coral */
+  --coral-300: #F6B49B;
+  --coral-400: #F0906C;
+  --coral-600: #D9663F;
+  /* red */
+  --red-25: #FEF5F6;
+  --red-50: #FDECEE;
+  --red-100: #FAD2D6;
+  --red-200: #F5BEC4;
+  --red-300: #F2878F;
+  --red-500: #E5484D;
+  --red-600: #C9303C;
+  --red-700: #B42330;
+  --red-800: #9B1D29;
+  --red-900: #6E1219;
+  /* blue */
+  --blue-50: #EBEFFB;
+  --blue-100: #D5DDF6;
+  --blue-200: #C9D3F2;
+  --blue-300: #8EA2E0;
+  --blue-500: #4860B4;
+  --blue-700: #3C549C;
+  --blue-800: #2F4482;
+  --blue-900: #212F5C;
+  /* neutral */
+  --neutral-0: #FFFFFF;
+  --neutral-25: #F7F6FC;
+  --neutral-50: #F5F4FC;
+  --neutral-100: #ECEBF5;
+  --neutral-150: #DCDCEA;
+  --neutral-200: #E4E4F0;
+  --neutral-300: #CCCCD8;
+  --neutral-400: #B4B4C6;
+  --neutral-500: #8A8AA0;
+  --neutral-600: #6E6E88;
+  --neutral-700: #5B5B76;
+  --neutral-800: #45455F;
+  --neutral-900: #181830;
+  /* ink */
+  --ink-50: #FCFCFC;
+  --ink-300: #A8A8A8;
+  --ink-500: #6C6C6C;
+  --ink-700: #303030;
+  --ink-800: #242424;
+  --ink-900: #181818;
+  --ink-950: #0C0C0C;
+  /* lilac */
+  --lilac-300: #D9B0FA;
+  --lilac-400: #C17BF5;
+  --lilac-600: #9C4FD6;
+  /* alpha */
+  --alpha-ink-35: rgba(24,24,48,.35);
+  --alpha-ink-55: rgba(24,24,48,.55);
 }
+
+/* 2. Semantic colors (Figma collection "Color", mode Light).
+      Use these in components. The comment says where each one is used. */
+:root {
+  /* bg */
+  --color-bg-canvas: var(--neutral-50);  /* App background behind every page */
+  --color-bg-surface: var(--neutral-0);  /* Cards, tables, drawers, modals, header */
+  --color-bg-surface-raised: var(--neutral-0);  /* Menus and popovers above a surface */
+  --color-bg-subtle: var(--neutral-100);  /* Table header row, tab bar, read-only fields, footers */
+  --color-bg-row-hover: var(--neutral-25);  /* Table row and secondary button hover */
+  --color-bg-row-danger: var(--red-25);  /* Mismatched value cell in evidence tables */
+  --color-bg-nav: var(--plum-800);  /* Dark navigation surfaces (reserved) */
+  /* border */
+  --color-border-default: var(--neutral-200);  /* Card, table and divider lines */
+  --color-border-strong: var(--neutral-300);  /* Input, select and secondary button borders */
+  --color-border-hover: var(--neutral-400);  /* Button and select border on hover */
+  --color-border-control: #767676;  /* Unchecked checkbox border */
+  /* text */
+  --color-text-primary: var(--neutral-900);  /* Titles, table values, body text */
+  --color-text-secondary: var(--neutral-700);  /* Labels, captions, helper text */
+  --color-text-secondary-strong: var(--neutral-800);  /* Queue column, field labels, log-out button text */
+  --color-text-tertiary: var(--neutral-600);  /* Timestamps, hints, placeholder-like text */
+  --color-text-disabled: var(--neutral-500);  /* Disabled controls and empty states */
+  --color-text-on-brand: var(--neutral-0);  /* Text and icons on indigo and solid status buttons */
+  --color-text-on-accent: var(--neutral-900);  /* Text on brand/accent fills */
+  --color-text-link: var(--indigo-600);  /* Links and text buttons (Inspect →) */
+  /* brand */
+  --color-brand-primary: var(--indigo-600);  /* Primary button, active tab underline, current page */
+  --color-brand-primary-hover: var(--indigo-700);  /* Primary button hover */
+  --color-brand-primary-subtle: var(--indigo-50);  /* Active count badge, Inspect button hover, selected tint */
+  --color-brand-primary-subtle-text: var(--indigo-700);  /* Text on brand/primary-subtle */
+  --color-brand-primary-subtle-border: var(--indigo-200);  /* Inspect button hover border */
+  --color-brand-secondary: var(--plum-800);  /* Navigation accent (reserved) */
+  --color-brand-accent: var(--indigo-400);  /* Decorative accent, charts only */
+  /* focus */
+  --color-focus-ring: var(--indigo-400);  /* 2px keyboard focus ring */
+  --color-focus-tint: var(--indigo-50);  /* Soft halo outside the focus ring */
+  /* status */
+  --color-status-success-bg: var(--mint-50);  /* Approved / Verified pill background */
+  --color-status-success-text: var(--mint-800);  /* Approved / Verified pill text */
+  --color-status-success-border: var(--mint-200);  /* Success pill and banner border */
+  --color-status-success-solid: var(--mint-700);  /* Approve & Release and Verify buttons, success dot */
+  --color-status-success-solid-hover: var(--mint-800);  /* Approve & Release / Verify hover */
+  --color-status-success-graphic: var(--mint-400);  /* Success icons */
+  --color-status-warning-bg: var(--amber-50);  /* Pending, On Hold, Medium pill background */
+  --color-status-warning-text: var(--amber-900);  /* Pending, On Hold, Medium pill text */
+  --color-status-warning-border: var(--amber-300);  /* Warning pill and banner border */
+  --color-status-warning-solid: var(--amber-700);  /* Hold Payment button, warning dot */
+  --color-status-warning-solid-hover: var(--amber-800);  /* Hold Payment hover */
+  --color-status-danger-bg: var(--red-50);  /* High risk, Rejected, Reversed pill background */
+  --color-status-danger-text: var(--red-800);  /* High risk, Rejected, Reversed pill text and errors */
+  --color-status-danger-border: var(--red-200);  /* Danger pill, danger outline button border */
+  --color-status-danger-solid: var(--red-600);  /* Reject & Notify button, danger dot */
+  --color-status-danger-solid-hover: var(--red-800);  /* Reject & Notify hover */
+  --color-status-info-bg: var(--blue-50);  /* Escalated pill background */
+  --color-status-info-text: var(--blue-800);  /* Escalated pill text */
+  --color-status-info-border: var(--blue-200);  /* Escalated pill border */
+  --color-status-info-dot: var(--blue-500);  /* Dot inside the Escalated pill */
+  --color-status-neutral-bg: var(--neutral-100);  /* Neutral pill and inactive count badge */
+  --color-status-neutral-text: var(--neutral-800);  /* Neutral pill text */
+  --color-status-neutral-border: var(--neutral-150);  /* Neutral pill border */
+  --color-status-neutral-dot: var(--neutral-600);  /* Dot inside neutral pills */
+  /* overlay */
+  --color-overlay-scrim: var(--alpha-ink-35);  /* Dimmed page behind drawers */
+  --color-overlay-scrim-strong: var(--alpha-ink-55);  /* Darker scrim behind confirmation modals */
+  /* chart */
+  --color-chart-1: var(--indigo-500);  /* Chart series 1 */
+  --color-chart-2: var(--mint-400);  /* Chart series 2 */
+  --color-chart-3: var(--amber-600);  /* Chart series 3 */
+  --color-chart-4: var(--plum-300);  /* Chart series 4 */
+  --color-chart-5: var(--coral-400);  /* Chart series 5 */
+  --color-chart-6: var(--blue-500);  /* Chart series 6 */
+}
+
+/* Dark mode (Figma collection "Color", mode Dark).
+   Add data-theme="dark" to <html> to switch. */
+[data-theme="dark"] {
+  --color-bg-canvas: var(--ink-950);
+  --color-bg-surface: var(--ink-900);
+  --color-bg-surface-raised: var(--ink-800);
+  --color-bg-subtle: var(--ink-800);
+  --color-bg-row-hover: var(--ink-800);
+  --color-bg-row-danger: var(--ink-800);
+  --color-bg-nav: var(--ink-950);
+  --color-border-default: var(--ink-700);
+  --color-border-strong: var(--ink-500);
+  --color-border-hover: var(--ink-300);
+  --color-border-control: #9A9AB0;
+  --color-text-primary: var(--ink-50);
+  --color-text-secondary: var(--ink-300);
+  --color-text-secondary-strong: var(--ink-300);
+  --color-text-tertiary: var(--ink-300);
+  --color-text-disabled: var(--ink-500);
+  --color-text-on-brand: var(--ink-900);
+  --color-text-on-accent: var(--neutral-900);
+  --color-text-link: var(--lilac-400);
+  --color-brand-primary: var(--lilac-400);
+  --color-brand-primary-hover: var(--lilac-300);
+  --color-brand-primary-subtle: var(--ink-800);
+  --color-brand-primary-subtle-text: var(--lilac-300);
+  --color-brand-primary-subtle-border: var(--ink-700);
+  --color-brand-secondary: var(--plum-700);
+  --color-brand-accent: var(--lilac-400);
+  --color-focus-ring: var(--lilac-400);
+  --color-focus-tint: var(--ink-800);
+  --color-status-success-bg: var(--ink-800);
+  --color-status-success-text: var(--mint-400);
+  --color-status-success-border: var(--ink-700);
+  --color-status-success-solid: var(--mint-400);
+  --color-status-success-solid-hover: var(--mint-300);
+  --color-status-success-graphic: var(--mint-400);
+  --color-status-warning-bg: var(--ink-800);
+  --color-status-warning-text: var(--amber-300);
+  --color-status-warning-border: var(--ink-700);
+  --color-status-warning-solid: var(--amber-300);
+  --color-status-warning-solid-hover: var(--amber-300);
+  --color-status-danger-bg: var(--ink-800);
+  --color-status-danger-text: var(--red-300);
+  --color-status-danger-border: var(--ink-700);
+  --color-status-danger-solid: var(--red-500);
+  --color-status-danger-solid-hover: var(--red-300);
+  --color-status-info-bg: var(--ink-800);
+  --color-status-info-text: var(--blue-300);
+  --color-status-info-border: var(--ink-700);
+  --color-status-info-dot: var(--blue-300);
+  --color-status-neutral-bg: var(--ink-800);
+  --color-status-neutral-text: var(--ink-300);
+  --color-status-neutral-border: var(--ink-700);
+  --color-status-neutral-dot: var(--ink-300);
+  --color-overlay-scrim: var(--alpha-ink-55);
+  --color-overlay-scrim-strong: var(--alpha-ink-55);
+  --color-chart-1: var(--lilac-400);
+  --color-chart-2: var(--mint-400);
+  --color-chart-3: var(--amber-600);
+  --color-chart-4: var(--plum-300);
+  --color-chart-5: var(--coral-400);
+  --color-chart-6: var(--blue-300);
+}
+
+/* 3. Spacing (Figma collection "Spacing & Radius", space/*).
+      A 4px grid plus 2, 6, 10 and 14 for dense tables and controls.
+      Used for padding, gap and margin. */
+:root {
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+}
+
+/* 4. Corner radius (Figma collection "Spacing & Radius", radius/*). */
+:root {
+  --radius-xs: 4px;  /* Checkbox, small chips */
+  --radius-sm: 8px;  /* Buttons, inputs, selects, pagination, cards, tables */
+  --radius-md: 12px;  /* KPI cards, search field, menus, large panels */
+  --radius-lg: 16px;  /* Drawer and modal */
+  --radius-xl: 24px;  /* Empty-state panels */
+  --radius-full: 999px;  /* Pills, avatar, count badge, toggles */
+}
+
+/* 5. Typography primitives (Figma collection "Typography"). */
+:root {
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-28: 28px;
+  --leading-16: 16px;
+  --leading-17: 17px;
+  --leading-18: 18px;
+  --leading-19: 19px;
+  --leading-20: 20px;
+  --leading-21: 21px;
+  --leading-22: 22px;
+  --leading-26: 26px;
+  --leading-28: 28px;
+  --leading-34: 34px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+/* 6. Elevation (Figma effect styles). */
+:root {
+  --elev-1: 0 1px 2px rgba(24,24,48,.04), 0 1px 3px rgba(24,24,48,.03);  /* Figma: Elevation/1 Card */
+  --elev-1-hover: 0 4px 10px -2px rgba(24,24,48,.07);  /* Figma: Elevation/1 Card Hover */
+  --elev-2: 0 4px 12px -2px rgba(24,24,48,.08), 0 2px 4px -1px rgba(24,24,48,.04);  /* Figma: Elevation/2 Menu */
+  --elev-2-up: 0 -4px 12px -2px rgba(24,24,48,.08), 0 -2px 4px -1px rgba(24,24,48,.04);  /* Figma: Elevation/2 Footer Up */
+  --elev-3: 0 20px 40px -8px rgba(24,24,48,.16), 0 8px 16px -4px rgba(24,24,48,.06);  /* Figma: Elevation/3 Overlay */
+  --blur-scrim: blur(2px);  /* Figma: Blur/Scrim (Figma radius 4 = CSS blur 2px) */
+}
+
+/* 7. Text styles (Figma text styles), one class per style.
+      Figma "Body/Large" -> class "ts-body-large". */
+.ts-display-number { font-family: var(--font-ui); font-size: var(--text-28); line-height: var(--leading-34); font-weight: var(--weight-bold); letter-spacing: -0.56px; }  /* Display/Number: Big numbers on KPI cards */
+.ts-headline-large { font-family: var(--font-ui); font-size: var(--text-22); line-height: var(--leading-28); font-weight: var(--weight-bold); letter-spacing: -0.44px; }  /* Headline/Large: Page title (h1), sign-out title */
+.ts-headline-medium { font-family: var(--font-ui); font-size: var(--text-20); line-height: var(--leading-26); font-weight: var(--weight-bold); letter-spacing: -0.2px; }  /* Headline/Medium: Drawer and modal titles */
+.ts-title-large { font-family: var(--font-ui); font-size: var(--text-16); line-height: var(--leading-22); font-weight: var(--weight-bold); letter-spacing: -0.16px; }  /* Title/Large: Wordmark, card titles, empty state title */
+.ts-title-medium { font-family: var(--font-ui); font-size: var(--text-15); line-height: var(--leading-20); font-weight: var(--weight-bold); letter-spacing: -0.15px; }  /* Title/Medium: Section titles inside drawers */
+.ts-body-large { font-family: var(--font-ui); font-size: var(--text-14); line-height: var(--leading-21); font-weight: var(--weight-regular); }  /* Body/Large: Paragraphs, descriptions, default body */
+.ts-body-large-emphasized { font-family: var(--font-ui); font-size: var(--text-14); line-height: var(--leading-21); font-weight: var(--weight-medium); }  /* Body/Large Emphasized: Values in drawer fact grids */
+.ts-body-large-strong { font-family: var(--font-ui); font-size: var(--text-14); line-height: var(--leading-21); font-weight: var(--weight-semibold); }  /* Body/Large Strong: Vendor names, user name, strong table text */
+.ts-body-medium { font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--leading-19); font-weight: var(--weight-regular); }  /* Body/Medium: Small-table cells, notes, helper text */
+.ts-body-medium-emphasized { font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--leading-19); font-weight: var(--weight-medium); }  /* Body/Medium Emphasized: Why it stopped column, select values */
+.ts-body-medium-strong { font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--leading-19); font-weight: var(--weight-semibold); }  /* Body/Medium Strong: Strong text in small tables and notes */
+.ts-body-small { font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--leading-17); font-weight: var(--weight-regular); }  /* Body/Small: Captions, sub-lines, field labels */
+.ts-label-large { font-family: var(--font-ui); font-size: var(--text-15); line-height: var(--leading-20); font-weight: var(--weight-semibold); }  /* Label/Large: Workspace tabs */
+.ts-label-medium { font-family: var(--font-ui); font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--weight-semibold); }  /* Label/Medium: Buttons M and L */
+.ts-label-small { font-family: var(--font-ui); font-size: var(--text-13); line-height: var(--leading-18); font-weight: var(--weight-semibold); }  /* Label/Small: Buttons S, pagination, filter labels */
+.ts-label-xsmall { font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--leading-16); font-weight: var(--weight-semibold); }  /* Label/XSmall: Status pills, count badges */
+.ts-label-overline { font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--leading-16); font-weight: var(--weight-bold); letter-spacing: 0.72px; text-transform: uppercase; }  /* Label/Overline: Section eyebrows (OWNERSHIP & ACTIVITY) */
+.ts-label-column-header { font-family: var(--font-ui); font-size: var(--text-12); line-height: var(--leading-16); font-weight: var(--weight-semibold); letter-spacing: 0.6px; text-transform: uppercase; }  /* Label/Column Header: Table column headers */
+.ts-mono-large { font-family: var(--font-mono); font-size: var(--text-22); line-height: var(--leading-28); font-weight: var(--weight-bold); letter-spacing: -0.22px; font-variant-numeric: tabular-nums; }  /* Mono/Large: Amount in drawer header */
+.ts-mono-medium { font-family: var(--font-mono); font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--weight-regular); letter-spacing: -0.14px; font-variant-numeric: tabular-nums; }  /* Mono/Medium: Values in evidence tables */
+.ts-mono-medium-strong { font-family: var(--font-mono); font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--weight-bold); letter-spacing: -0.14px; font-variant-numeric: tabular-nums; }  /* Mono/Medium Strong: Amounts in tables */
+.ts-mono-small { font-family: var(--font-mono); font-size: var(--text-13); line-height: var(--leading-19); font-weight: var(--weight-regular); letter-spacing: -0.13px; font-variant-numeric: tabular-nums; }  /* Mono/Small: IDs, PO numbers, dates in tables */
+.ts-mono-small-strong { font-family: var(--font-mono); font-size: var(--text-13); line-height: var(--leading-19); font-weight: var(--weight-bold); letter-spacing: -0.13px; font-variant-numeric: tabular-nums; }  /* Mono/Small Strong: Invoice IDs (first column) */
+.ts-mono-xsmall { font-family: var(--font-mono); font-size: var(--text-12); line-height: var(--leading-17); font-weight: var(--weight-regular); letter-spacing: -0.12px; font-variant-numeric: tabular-nums; }  /* Mono/XSmall: Timestamps, sub-line IDs, metadata */
