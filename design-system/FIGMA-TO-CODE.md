@@ -167,7 +167,7 @@ The Figma page **AP Guard – Manager workspace** has 23 frames. Each one is a s
 | 19 to 22 | Activity & Audit Log tab, Inspect →, Reverse Decision |
 | 23 | Log out |
 
-Pictures of all 23 screens are in [`../screens/`](../screens/), and the Dark versions are in [`../screens/dark/`](../screens/dark/). They are exported from Figma: Light from the page **AP Guard – Manager workspace**, and Dark from the page **Dark mode**, which holds the same 23 frames with the Color collection set to Dark.
+Pictures of all 23 screens are in [`../screens/light/`](../screens/light/), and the Dark versions are in [`../screens/dark/`](../screens/dark/). They are exported from Figma: Light from the page **AP Guard – Manager workspace**, and Dark from the page **Dark mode**, which holds the same 23 frames with the Color collection set to Dark.
 
 ## How the Figma screens are built
 
@@ -183,4 +183,4 @@ This is the part to study if you want to learn how code turns into Figma layers:
 1. Change it in Figma first.
 2. Update `tokens.css` with the same name and value.
 3. Copy the change into `prototype/index.html`. The tokens are pasted at the top of its `<style>` block, so update them there as well.
-4. Export the changed screens from Figma into `screens/`.
+4. Export the changed screens from Figma into `screens/light/`.
