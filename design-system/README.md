@@ -7,11 +7,10 @@ Figma comes first. When the design changes, it changes in Figma, and this folder
 
 | File | What it is |
 | --- | --- |
-| `index.html` | **Start here.** Every design system page from Figma in one file, with a menu on the left: Cover, the 7 Foundations pages and Component docs. Double-click it to open it in your browser. It works even from inside the ZIP. |
-| `pages/` | The same 9 pages as separate pictures (PNG), shown below. |
+| `index.html` | **Start here.** Every design system page from Figma in one file, with a menu on the left: Cover, the 7 Foundations pages, Component docs and the reference color palette the colors came from. Double-click it to open it in your browser. It works even from inside the ZIP. |
+| `pages/` | The same 10 pages as separate pictures (PNG), shown below. |
 | `tokens.css` | Every Figma variable as a CSS variable: colors (Light and Dark), spacing, corner radius, font sizes, line heights, font weights and shadows. It also has one CSS class for each of the 24 Figma text styles. |
 | [`FIGMA-TO-CODE.md`](FIGMA-TO-CODE.md) | A plain-language guide that matches Figma to code: variables, text styles, components and the 23 screens. Start here if you want to rebuild a screen from code in Figma. |
-| `palette.html` / `palette.png` | The Figma page "Color palette – from references", where the colors came from. |
 
 ## What the design system covers
 
@@ -70,4 +69,8 @@ These are exported straight from Figma (Light mode, version "Design system v2.1"
 ### Component docs
 
 ![Component docs](pages/08%20Component%20docs.png)
+
+### Color palette – from references
+
+![Color palette – from references](pages/09%20Color%20palette%20%E2%80%93%20from%20references.png)
 
