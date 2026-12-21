@@ -9,13 +9,13 @@ Figma comes first. When the design changes, it changes in Figma, and this folder
 | --- | --- |
 | `index.html` | **Start here.** Every design system page from Figma in one file, with a menu on the left: Cover, the 7 Foundations pages, Component docs and the reference color palette the colors came from. Double-click it to open it in your browser. It works even from inside the ZIP. |
 | `pages/` | The same 10 pages as separate pictures (PNG), shown below. |
-| `tokens.css` | Every Figma variable as a CSS variable: colors (Light and Dark), spacing, corner radius, font sizes, line heights, font weights and shadows. It also has one CSS class for each of the 24 Figma text styles. |
+| `tokens.css` | Every Figma variable as a CSS variable: colors (Light and Dark), spacing, corner radius, font sizes, line heights, font weights and shadows. It also has one CSS class for each of the 30 Figma text styles. |
 | [`FIGMA-TO-CODE.md`](FIGMA-TO-CODE.md) | A plain-language guide that matches Figma to code: variables, text styles, components and the 23 screens. Start here if you want to rebuild a screen from code in Figma. |
 
 ## What the design system covers
 
 - **Color:** 86 base colors (`--indigo-600`) and 60 color tokens with a meaning (`--color-text-primary`). Each token has a Light and a Dark value. Dark mode switches on with `data-theme="dark"` on the page. The Dark values and dark shadows match the Figma Dark mode exactly.
-- **Typography:** 2 fonts and 24 text styles in Material-style groups: Display, Headline, Title, Body, Label and Mono.
+- **Typography:** 2 fonts and 30 text styles in Material-style groups: Display, Headline, Title, Body, Label and Mono.
 - **Spacing:** one scale based on 4px, from `--space-0` to `--space-96`.
 - **Corner radius:** 6 steps: `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24 and `full`.
 - **Elevation:** 3 shadow levels plus the blur behind drawers and modals.

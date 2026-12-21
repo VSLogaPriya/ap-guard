@@ -44,7 +44,7 @@ Components and screens only use semantic tokens. To change the brand color, you 
 
 The token names never change between modes, only their values. For example, `var(--color-bg-surface)` is white in Light and `ink/900` (#181818) in Dark. A few Dark values in Figma are plain colors rather than base colors (for example `bg/subtle` = #1E1E1E), and `tokens.css` copies them exactly.
 
-In the prototype, the **Dark mode / Light mode** button at the bottom left switches between the two. It is a prototype control only, so it is not in the Figma screens. You can also open the prototype with `?theme=dark` at the end of its address.
+In the prototype, the **Theme Switch** in the top bar switches between the two, exactly like the Figma component of the same name. It shows the current mode (a sun and "Light", or a moon and "Dark"). The choice is remembered, and you can also open the prototype with `?theme=dark` at the end of its address.
 
 | Group | Tokens | Used for |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Corner radius has 6 steps:
 
 There are two typefaces: **Plus Jakarta Sans** for the interface and **JetBrains Mono** for IDs, amounts and timestamps.
 
-There are 24 text styles, named like Material 3: **role / size**, plus an emphasis word where needed. Each one is a class in `tokens.css`, and it is written out under the style's description in Figma.
+There are 30 text styles, named like Material 3: **role / size**, plus an emphasis word where needed. Each one is a class in `tokens.css`, and it is written out under the style's description in Figma.
 
 | Figma text style | Code class | Font, size / line height | Where it is used |
 | --- | --- | --- | --- |
@@ -91,8 +91,8 @@ There are 24 text styles, named like Material 3: **role / size**, plus an emphas
 | Headline/Medium | `.ts-headline-medium` | Bold 20/26 | Drawer and modal titles |
 | Title/Large | `.ts-title-large` | Bold 16/22 | Wordmark, card titles |
 | Title/Medium | `.ts-title-medium` | Bold 15/20 | Section titles in drawers |
-| Body/Large (+ Emphasized, Strong) | `.ts-body-large` … | 14/21 | Paragraphs, drawer values, vendor names |
-| Body/Medium (+ Emphasized, Strong) | `.ts-body-medium` … | 13/19 | Small tables, notes, helper text |
+| Body/Large (+ Emphasized, Strong, Bold) | `.ts-body-large` … | 14/21 | Paragraphs, drawer values, vendor names, bold lead-ins in modals |
+| Body/Medium (+ Emphasized, Strong, Bold) | `.ts-body-medium` … | 13/19 | Small tables, notes, helper text, actor names in timelines |
 | Body/Small | `.ts-body-small` | 12/17 | Captions and sub-lines |
 | Label/Large | `.ts-label-large` | SemiBold 15/20 | Workspace tabs |
 | Label/Medium | `.ts-label-medium` | SemiBold 14/20 | Buttons |
@@ -101,8 +101,10 @@ There are 24 text styles, named like Material 3: **role / size**, plus an emphas
 | Label/Overline | `.ts-label-overline` | Bold 12/16, uppercase | Eyebrows such as OWNERSHIP & ACTIVITY |
 | Label/Column Header | `.ts-label-column-header` | SemiBold 12/16, uppercase | Table column headers |
 | Mono/Large … Mono/XSmall | `.ts-mono-large` … | JetBrains Mono 22 to 12 | Amounts, invoice IDs, PO numbers, timestamps |
+| Mono/Title | `.ts-mono-title` | JetBrains Mono Medium 20/25 | Invoice ID in drawer titles |
+| Mono/Inline (+ Emphasized, Strong) | `.ts-mono-inline` … | JetBrains Mono 12.5/auto | IDs inside running text, such as audit IDs |
 
-"Emphasized" means Medium weight (500) and "Strong" means SemiBold (600).
+"Emphasized" means Medium weight (500), "Strong" means SemiBold (600) on Plus Jakarta Sans, and "Bold" means Bold (700). On JetBrains Mono, "Strong" is Bold (700).
 
 **Note on line height.** Figma text styles use fixed line heights in pixels. The prototype's component CSS still uses ratios in some places (for example `line-height: 1.45` on table cells). The difference is 1px at most. The `.ts-*` classes use the exact Figma values.
 
@@ -139,6 +141,7 @@ Each Figma component is a CSS class, or a small piece of HTML, in the prototype.
 | KPI Card | Default, Hover | `.elev1.kpi` |
 | Tab | Active, Inactive, Hover, Focus | `.tab`, active `.tab-on` |
 | Tab Bar | | The row of `.tab` buttons above each table |
+| Theme Switch | Mode = Light, Dark; State = Default, Hover, Focus, Disabled | `.theme-sw` button with `data-theme-switch`. Mode follows `data-theme` on `<html>`, so only one button is needed |
 | App Header | Signed in, Signed out | The top bar with logo, Team selector and Log out |
 | Page Header | | `h1` "Finance Operations Workspace" and its description |
 | Table Toolbar | 3 filters, 2 filters | Search field, filters and Download CSV above each table |

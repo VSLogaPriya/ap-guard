@@ -21,7 +21,7 @@ The whole prototype is one file: `prototype/index.html`. It has everything built
 
 You can also download just that file: open `prototype/index.html` on GitHub, click the **Download raw file** arrow at the top right, and double-click the downloaded file.
 
-**Dark mode:** click the **Dark mode** button at the bottom left of the prototype to switch, and click it again to go back to Light. The prototype remembers your choice. It always starts in Light the first time.
+**Dark mode:** click the **Light / Dark** switch in the top bar, next to the Team selector, to switch, and click it again to go back. The prototype remembers your choice. It always starts in Light the first time.
 
 **Just want to look online?** The live version is here: https://claude.ai/artifact/T1yobQUtHiwWWwydqoztpS
 
