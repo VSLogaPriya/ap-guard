@@ -187,69 +187,147 @@
   --color-chart-6: var(--blue-500);  /* Chart series 6 */
 }
 
-/* Dark mode (Figma collection "Color", mode Dark).
-   Add data-theme="dark" to <html> to switch. */
-[data-theme="dark"] {
+/* Dark mode (Figma collection "Color", mode Dark, and the Elevation/Dark/* effect styles).
+   Switch it on with data-theme="dark" on <html>.
+   data-theme="system" follows the computer's own light/dark setting.
+   No data-theme (or data-theme="light") stays Light. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --color-bg-canvas: var(--ink-950);
   --color-bg-surface: var(--ink-900);
-  --color-bg-surface-raised: var(--ink-800);
-  --color-bg-subtle: var(--ink-800);
-  --color-bg-row-hover: var(--ink-800);
-  --color-bg-row-danger: var(--ink-800);
+  --color-bg-surface-raised: #262626;
+  --color-bg-subtle: #1E1E1E;
+  --color-bg-row-hover: #2C2C2C;
+  --color-bg-row-danger: #2E1A1D;
   --color-bg-nav: var(--ink-950);
   --color-border-default: var(--ink-700);
   --color-border-strong: var(--ink-500);
   --color-border-hover: var(--ink-300);
-  --color-border-control: #9A9AB0;
-  --color-text-primary: var(--ink-50);
+  --color-border-control: #767676;
+  --color-text-primary: #F2F2F2;
   --color-text-secondary: var(--ink-300);
-  --color-text-secondary-strong: var(--ink-300);
-  --color-text-tertiary: var(--ink-300);
+  --color-text-secondary-strong: #D4D4D4;
+  --color-text-tertiary: #939393;
   --color-text-disabled: var(--ink-500);
   --color-text-on-brand: var(--ink-900);
-  --color-text-on-accent: var(--neutral-900);
-  --color-text-link: var(--lilac-400);
-  --color-brand-primary: var(--lilac-400);
-  --color-brand-primary-hover: var(--lilac-300);
-  --color-brand-primary-subtle: var(--ink-800);
-  --color-brand-primary-subtle-text: var(--lilac-300);
+  --color-text-on-accent: #181818;
+  --color-text-link: var(--indigo-300);
+  --color-brand-primary: var(--indigo-400);
+  --color-brand-primary-hover: var(--indigo-300);
+  --color-brand-primary-subtle: var(--indigo-900);
+  --color-brand-primary-subtle-text: var(--indigo-200);
   --color-brand-primary-subtle-border: var(--ink-700);
-  --color-brand-secondary: var(--plum-700);
-  --color-brand-accent: var(--lilac-400);
-  --color-focus-ring: var(--lilac-400);
+  --color-brand-secondary: var(--indigo-900);
+  --color-brand-accent: var(--indigo-400);
+  --color-focus-ring: var(--indigo-400);
   --color-focus-tint: var(--ink-800);
-  --color-status-success-bg: var(--ink-800);
+  --color-status-success-bg: #12301F;
   --color-status-success-text: var(--mint-400);
-  --color-status-success-border: var(--ink-700);
+  --color-status-success-border: #1F5A39;
   --color-status-success-solid: var(--mint-400);
   --color-status-success-solid-hover: var(--mint-300);
   --color-status-success-graphic: var(--mint-400);
-  --color-status-warning-bg: var(--ink-800);
+  --color-status-warning-bg: #33290F;
   --color-status-warning-text: var(--amber-300);
-  --color-status-warning-border: var(--ink-700);
+  --color-status-warning-border: #5C4A17;
   --color-status-warning-solid: var(--amber-300);
-  --color-status-warning-solid-hover: var(--amber-300);
-  --color-status-danger-bg: var(--ink-800);
+  --color-status-warning-solid-hover: #FCE6B0;
+  --color-status-danger-bg: #3A1A1D;
   --color-status-danger-text: var(--red-300);
-  --color-status-danger-border: var(--ink-700);
-  --color-status-danger-solid: var(--red-500);
+  --color-status-danger-border: #6B2A30;
+  --color-status-danger-solid: #F16A72;
   --color-status-danger-solid-hover: var(--red-300);
-  --color-status-info-bg: var(--ink-800);
+  --color-status-info-bg: #1A2540;
   --color-status-info-text: var(--blue-300);
-  --color-status-info-border: var(--ink-700);
+  --color-status-info-border: #2B3F73;
   --color-status-info-dot: var(--blue-300);
-  --color-status-neutral-bg: var(--ink-800);
+  --color-status-neutral-bg: #2E2E2E;
   --color-status-neutral-text: var(--ink-300);
-  --color-status-neutral-border: var(--ink-700);
+  --color-status-neutral-border: #555555;
   --color-status-neutral-dot: var(--ink-300);
-  --color-overlay-scrim: var(--alpha-ink-55);
-  --color-overlay-scrim-strong: var(--alpha-ink-55);
-  --color-chart-1: var(--lilac-400);
+  --color-overlay-scrim: rgba(0, 0, 0, 0.6);
+  --color-overlay-scrim-strong: rgba(0, 0, 0, 0.75);
+  --color-chart-1: var(--indigo-400);
   --color-chart-2: var(--mint-400);
-  --color-chart-3: var(--amber-600);
-  --color-chart-4: var(--plum-300);
-  --color-chart-5: var(--coral-400);
-  --color-chart-6: var(--blue-300);
+  --color-chart-3: var(--amber-300);
+  --color-chart-4: var(--red-500);
+  --color-chart-5: var(--blue-300);
+  --color-chart-6: var(--lilac-300);
+  --elev-1: 0 1px 6px rgba(0,0,0,.4), 0 1px 8px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/1 Card */
+  --elev-1-hover: 0 4px 16px -2px rgba(0,0,0,.45);  /* Figma: Elevation/Dark/1 Card Hover */
+  --elev-2: inset 0 1px 0 rgba(255,255,255,.07), 0 4px 20px -2px rgba(0,0,0,.5), 0 2px 8px -1px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/2 Menu */
+  --elev-2-up: inset 0 1px 0 rgba(255,255,255,.07), 0 -4px 20px -2px rgba(0,0,0,.5), 0 -2px 8px -1px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/2 Footer Up */
+  --elev-3: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 56px -8px rgba(0,0,0,.6), 0 8px 24px -4px rgba(0,0,0,.45);  /* Figma: Elevation/Dark/3 Overlay */
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-bg-canvas: var(--ink-950);
+    --color-bg-surface: var(--ink-900);
+    --color-bg-surface-raised: #262626;
+    --color-bg-subtle: #1E1E1E;
+    --color-bg-row-hover: #2C2C2C;
+    --color-bg-row-danger: #2E1A1D;
+    --color-bg-nav: var(--ink-950);
+    --color-border-default: var(--ink-700);
+    --color-border-strong: var(--ink-500);
+    --color-border-hover: var(--ink-300);
+    --color-border-control: #767676;
+    --color-text-primary: #F2F2F2;
+    --color-text-secondary: var(--ink-300);
+    --color-text-secondary-strong: #D4D4D4;
+    --color-text-tertiary: #939393;
+    --color-text-disabled: var(--ink-500);
+    --color-text-on-brand: var(--ink-900);
+    --color-text-on-accent: #181818;
+    --color-text-link: var(--indigo-300);
+    --color-brand-primary: var(--indigo-400);
+    --color-brand-primary-hover: var(--indigo-300);
+    --color-brand-primary-subtle: var(--indigo-900);
+    --color-brand-primary-subtle-text: var(--indigo-200);
+    --color-brand-primary-subtle-border: var(--ink-700);
+    --color-brand-secondary: var(--indigo-900);
+    --color-brand-accent: var(--indigo-400);
+    --color-focus-ring: var(--indigo-400);
+    --color-focus-tint: var(--ink-800);
+    --color-status-success-bg: #12301F;
+    --color-status-success-text: var(--mint-400);
+    --color-status-success-border: #1F5A39;
+    --color-status-success-solid: var(--mint-400);
+    --color-status-success-solid-hover: var(--mint-300);
+    --color-status-success-graphic: var(--mint-400);
+    --color-status-warning-bg: #33290F;
+    --color-status-warning-text: var(--amber-300);
+    --color-status-warning-border: #5C4A17;
+    --color-status-warning-solid: var(--amber-300);
+    --color-status-warning-solid-hover: #FCE6B0;
+    --color-status-danger-bg: #3A1A1D;
+    --color-status-danger-text: var(--red-300);
+    --color-status-danger-border: #6B2A30;
+    --color-status-danger-solid: #F16A72;
+    --color-status-danger-solid-hover: var(--red-300);
+    --color-status-info-bg: #1A2540;
+    --color-status-info-text: var(--blue-300);
+    --color-status-info-border: #2B3F73;
+    --color-status-info-dot: var(--blue-300);
+    --color-status-neutral-bg: #2E2E2E;
+    --color-status-neutral-text: var(--ink-300);
+    --color-status-neutral-border: #555555;
+    --color-status-neutral-dot: var(--ink-300);
+    --color-overlay-scrim: rgba(0, 0, 0, 0.6);
+    --color-overlay-scrim-strong: rgba(0, 0, 0, 0.75);
+    --color-chart-1: var(--indigo-400);
+    --color-chart-2: var(--mint-400);
+    --color-chart-3: var(--amber-300);
+    --color-chart-4: var(--red-500);
+    --color-chart-5: var(--blue-300);
+    --color-chart-6: var(--lilac-300);
+    --elev-1: 0 1px 6px rgba(0,0,0,.4), 0 1px 8px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/1 Card */
+    --elev-1-hover: 0 4px 16px -2px rgba(0,0,0,.45);  /* Figma: Elevation/Dark/1 Card Hover */
+    --elev-2: inset 0 1px 0 rgba(255,255,255,.07), 0 4px 20px -2px rgba(0,0,0,.5), 0 2px 8px -1px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/2 Menu */
+    --elev-2-up: inset 0 1px 0 rgba(255,255,255,.07), 0 -4px 20px -2px rgba(0,0,0,.5), 0 -2px 8px -1px rgba(0,0,0,.4);  /* Figma: Elevation/Dark/2 Footer Up */
+    --elev-3: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 56px -8px rgba(0,0,0,.6), 0 8px 24px -4px rgba(0,0,0,.45);  /* Figma: Elevation/Dark/3 Overlay */
+  }
 }
 
 /* 3. Spacing (Figma collection "Spacing & Radius", space/*).

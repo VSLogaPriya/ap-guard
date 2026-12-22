@@ -34,7 +34,17 @@ Colors come in two layers, just like Material Design:
 
 Components and screens only use semantic tokens. To change the brand color, you change one line, and every button, tab and link follows.
 
-**Light and Dark.** The Figma collection **Color** has two modes. In code, Light is the default. Dark is turned on by adding `data-theme="dark"` to the `<html>` tag (see the `[data-theme="dark"]` block in `tokens.css`).
+**Light and Dark.** The Figma collection **Color** has two modes, Light and Dark. In code:
+
+| Figma | Code |
+| --- | --- |
+| Mode **Light** | The default. Nothing to add. |
+| Mode **Dark** | `data-theme="dark"` on the `<html>` tag (the `:root[data-theme="dark"]` block in `tokens.css`). |
+| Follow the computer's setting | `data-theme="system"` picks Light or Dark from the computer's own setting. |
+
+The token names never change between modes, only their values. For example, `var(--color-bg-surface)` is white in Light and `ink/900` (#181818) in Dark. A few Dark values in Figma are plain colors rather than base colors (for example `bg/subtle` = #1E1E1E), and `tokens.css` copies them exactly.
+
+In the prototype, the **Theme Switch** in the top bar switches between the two, exactly like the Figma component of the same name. It shows the current mode (a sun and "Light", or a moon and "Dark"). The choice is remembered, and you can also open the prototype with `?theme=dark` at the end of its address.
 
 | Group | Tokens | Used for |
 | --- | --- | --- |
@@ -109,6 +119,8 @@ There are 30 text styles, named like Material 3: **role / size**, plus an emphas
 | Elevation/3 Overlay | `var(--elev-3)` on the drawer and modal |
 | Blur/Scrim | `backdrop-filter: var(--blur-scrim)` behind drawers and modals |
 
+In Dark mode the same CSS names switch to the Figma styles **Elevation/Dark/1 Card**, **Elevation/Dark/1 Card Hover**, **Elevation/Dark/2 Menu**, **Elevation/Dark/2 Footer Up** and **Elevation/Dark/3 Overlay**. These are deeper black shadows, and the menu, footer and overlay levels also have a thin light line along the top edge (`inset 0 1px 0`), so the surfaces stay visible on a dark background.
+
 ## 5. Components
 
 Each Figma component is a CSS class, or a small piece of HTML, in the prototype. Figma **variants** become extra classes, and the **State** property becomes `:hover`, `:focus-visible` or `:disabled` in CSS.
@@ -129,6 +141,7 @@ Each Figma component is a CSS class, or a small piece of HTML, in the prototype.
 | KPI Card | Default, Hover | `.elev1.kpi` |
 | Tab | Active, Inactive, Hover, Focus | `.tab`, active `.tab-on` |
 | Tab Bar | | The row of `.tab` buttons above each table |
+| Theme Switch | Mode = Light, Dark; State = Default, Hover, Focus, Disabled | `.theme-sw` button with `data-theme-switch`. Mode follows `data-theme` on `<html>`, so only one button is needed |
 | App Header | Signed in, Signed out | The top bar with logo, Team selector and Log out |
 | Page Header | | `h1` "Finance Operations Workspace" and its description |
 | Table Toolbar | 3 filters, 2 filters | Search field, filters and Download CSV above each table |
@@ -157,7 +170,7 @@ The Figma page **AP Guard – Manager workspace** has 23 frames. Each one is a s
 | 19 to 22 | Activity & Audit Log tab, Inspect →, Reverse Decision |
 | 23 | Log out |
 
-Pictures of all 23 screens are in [`../screens/light/`](../screens/light/). They are exported from Figma.
+Pictures of all 23 screens are in [`../screens/light/`](../screens/light/), and the Dark versions are in [`../screens/dark/`](../screens/dark/). They are exported from Figma: Light from the page **AP Guard – Manager workspace**, and Dark from the page **Dark mode**, which holds the same 23 frames with the Color collection set to Dark.
 
 ## How the Figma screens are built
 
